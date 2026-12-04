@@ -209,6 +209,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:560px){.weeks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(6,minmax(0,1fr))}.track{gap:4px}.seg small{font-size:12px}.streak{gap:2px}}
 @media(prefers-reduced-motion:reduce){.seg i u{transition:none}}
 </style>
+<link rel="stylesheet" href="extensions.css">
 </head>
 <body>
 <header class="band">
@@ -233,6 +234,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <a href="#theo-doi" data-v="theo-doi">Bảng theo dõi</a>
   <a href="#ai" data-v="ai">Ứng dụng AI</a>
   <a href="#tach-video" data-v="tach-video">Tách video</a>
+  <a href="#tai-khoan" data-v="tai-khoan">Kết nối tài khoản</a>
+  <a href="#landing" data-v="landing">Tạo landing page</a>
   <a href="#thi" data-v="thi">Thi cuối khóa</a>
   <a href="#giang-vien" data-v="giang-vien" class="hide" id="tabT">Giảng viên</a>
 </nav>
@@ -390,6 +393,37 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <h4>Clip đã tách</h4>
       <div class="clips" id="vsClips"></div>
       <p class="note">Đăng mỗi clip với hook và caption riêng. Đăng cùng một video lên nhiều kênh dễ bị coi là nội dung trùng lặp (xem Module 7).</p>
+    </div>
+  </section>
+  <section id="v-tai-khoan" class="hide">
+    <div class="head"><h2>Kết nối tài khoản</h2><p class="lead">Xem hồ sơ TikTok và các Fanpage Facebook được cấp quyền.</p></div>
+    <p id="social-notice" role="status"></p>
+    <div class="igrid">
+      <article class="icard soft"><h3>TikTok Studio</h3><p id="tiktok-profile">Chưa kết nối</p>
+        <div class="acts"><button type="button" class="btn pri" data-connect="tiktok" disabled>Kết nối TikTok</button><button type="button" class="btn hide" data-disconnect="tiktok">Ngắt kết nối</button><a class="btn" href="https://www.tiktok.com/tiktokstudio" target="_blank" rel="noopener noreferrer">Mở TikTok Studio</a></div>
+      </article>
+      <article class="icard soft"><h3>Facebook</h3><p id="facebook-profile">Chưa kết nối</p><ul id="facebook-pages"></ul>
+        <div class="acts"><button type="button" class="btn pri" data-connect="facebook" disabled>Kết nối Facebook</button><button type="button" class="btn hide" data-disconnect="facebook">Ngắt kết nối</button><a class="btn" href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Mở Meta Business Suite</a></div>
+      </article>
+    </div>
+  </section>
+  <section id="v-landing" class="hide">
+    <div class="head"><h2>Tạo landing page bán hàng</h2><p class="lead">Nhập nội dung, xem trước và tải HTML để đăng lên hosting.</p></div>
+    <div class="landing-editor">
+      <form id="landing-form" class="landing-fields icard soft">
+        <label>Thương hiệu<input name="brand" maxlength="80" value="Lock&amp;King" required></label>
+        <label>Tên sản phẩm hoặc tiêu đề<input name="title" maxlength="120" required placeholder="Ví dụ: Nồi cơm điện Lock&amp;King"></label>
+        <label>Mô tả<textarea name="description" maxlength="800" required></textarea></label>
+        <label>Lợi ích sản phẩm, mỗi dòng một ý<textarea name="benefits" maxlength="800"></textarea></label>
+        <label>Giá hiển thị<input name="price" maxlength="50" placeholder="Ví dụ: 1.290.000 đ"></label>
+        <label>Đường dẫn ảnh (HTTPS)<input name="photo" type="url" maxlength="2000"></label>
+        <label>Nội dung nút<input name="cta" maxlength="50" value="Xem sản phẩm" required></label>
+        <label>Link mua hàng hoặc link affiliate (HTTPS)<input name="link" type="url" maxlength="2000" required></label>
+        <label>Màu chủ đạo<input name="color" type="color" value="#ad1c30"></label>
+        <button type="submit" class="btn pri">Tải landing-page.html</button>
+        <p id="landing-notice" role="status"></p>
+      </form>
+      <iframe id="landing-preview" title="Xem trước landing page" sandbox></iframe>
     </div>
   </section>
   <section id="v-thi" class="hide"></section>
@@ -697,7 +731,7 @@ $('v-tach-video').addEventListener('click',async e=>{const b=e.target.closest('b
     try{await dl.save({filename:`${VS.name}-clip-${String(Number(d.vsdl)+1).padStart(2,'0')}.${c.ext}`,data:c.blob});b.textContent='Đã tải'}catch(err){if(err?.code!=='declined')b.textContent=err?.code==='rate_limited'?'Đợi chút rồi bấm lại':err?.code==='host_unavailable'?'Mở trên máy tính để tải':'Không tải được'}}
 });
 $('v-tach-video').addEventListener('change',e=>{const t=e.target;if(t.dataset.sg){const g=VS.segs[t.dataset.i];if(!g)return;if(t.dataset.sg==='t')g.t=t.value;else{const v=toSec(t.value);if(!isNaN(v))g[t.dataset.sg]=Math.max(0,Math.min(v,VS.dur||v));}renderSegs()}});
-const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','thi','giang-vien'];
+const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','tai-khoan','landing','thi','giang-vien'];
 function view(){let h=location.hash.slice(1);if(!VIEWS.includes(h)||(h==='giang-vien'&&$('tabT').classList.contains('hide')))h='hoc';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==h));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
   if(h==='hoc'){renderMods();renderModule()}if(h==='lo-trinh')renderRoad();if(h==='theo-doi')renderTrack();if(h==='ai')renderAI();if(h==='thi')renderExam();if(h==='giang-vien')renderTeacher();return h}
@@ -744,5 +778,6 @@ renderBand();view();
 }catch(e){}})();
 }
 </script>
+<script src="extensions.js"></script>
 </body>
 </html>

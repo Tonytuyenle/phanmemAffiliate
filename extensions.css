@@ -1,0 +1,8 @@
+.landing-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.landing-fields{display:grid;gap:12px}
+.landing-fields label{display:grid;gap:5px;font-weight:600}
+.landing-fields input,.landing-fields textarea{font:inherit;padding:8px;border:1px solid #c5cbd2;border-radius:7px;max-width:100%;color:#171922;background:#fff}
+.landing-fields input[type=color]{padding:2px;width:64px;height:38px}
+.landing-fields textarea{min-height:74px}
+#landing-preview{width:100%;height:680px;background:#fff;border:1px solid #c5cbd2;border-radius:14px}
+@media(max-width:760px){.landing-editor{grid-template-columns:1fr}#landing-preview{height:560px}}

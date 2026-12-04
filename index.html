@@ -210,6 +210,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.seg i u{transition:none}}
 </style>
 <link rel="stylesheet" href="extensions.css">
+<style>
+.facebook-module{margin:12px 0;border:1px solid #dce1e8;border-radius:12px;background:#fff;overflow:hidden}
+.facebook-module summary{cursor:pointer;padding:14px 16px;font-weight:700;background:var(--soft)}
+.facebook-module summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.facebook-module-body{padding:2px 16px 16px;overflow-wrap:anywhere}
+.facebook-module-body li{margin-block:5px}
+.facebook-table{overflow-x:auto;margin:12px 0}
+.facebook-table table{border-collapse:collapse;width:100%;min-width:420px}
+.facebook-table th,.facebook-table td{border:1px solid #dce1e8;padding:8px;text-align:left;vertical-align:top}
+.facebook-table th{background:var(--soft)}
+</style>
 </head>
 <body>
 <header class="band">
@@ -236,6 +247,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <a href="#tach-video" data-v="tach-video">Tách video</a>
   <a href="#tai-khoan" data-v="tai-khoan">Kết nối tài khoản</a>
   <a href="#landing" data-v="landing">Tạo landing page</a>
+  <a href="#affiliate-facebook" data-v="affiliate-facebook">Affiliate qua Facebook</a>
   <a href="#thi" data-v="thi">Thi cuối khóa</a>
   <a href="#giang-vien" data-v="giang-vien" class="hide" id="tabT">Giảng viên</a>
 </nav>
@@ -425,6 +437,71 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       </form>
       <iframe id="landing-preview" title="Xem trước landing page" sandbox></iframe>
     </div>
+  </section>
+  <section id="v-affiliate-facebook" class="hide" aria-labelledby="facebook-course-heading">
+    <div class="head">
+      <h2 id="facebook-course-heading">Affiliate TikTok Shop và Shopee qua Facebook</h2>
+      <p class="lead">Giáo trình Vũ Gia từ số 0 đến Master · 7 module · Lộ trình thực hành 30 ngày</p>
+    </div>
+    <details class="facebook-module" open><summary>Mục tiêu 30 ngày</summary><div class="facebook-module-body">
+    <p>Từ số 0 đến tự chọn sản phẩm, tạo link affiliate, đăng Facebook, kiểm tra đường dẫn, đối soát đơn và cải thiện nội dung bằng dữ liệu. Cấp Master yêu cầu giải thích được kết quả thử nghiệm và bàn giao để người khác vận hành lại.</p>
+    <p>Bài thực hành xuyên suốt dùng đồ gia dụng Lock&amp;King. Mỗi bài theo hành trình <strong>Facebook → link trực tiếp hoặc landing page → Shopee/TikTok Shop → báo cáo của sàn</strong>. Tên nút và quyền có thể thay đổi theo tài khoản, thị trường và phiên bản ứng dụng. Dùng các hướng dẫn chính thức cuối tài liệu khi giao diện khác ví dụ.</p>
+    </div></details>
+    <details class="facebook-module"><summary>Module 1 · Thiết lập tài khoản</summary><div class="facebook-module-body">
+    <h4>Facebook</h4>
+    <ol><li>Chọn một Trang để thực hành. Cập nhật tên, ảnh, mô tả và thông tin liên hệ.</li><li>Mở Trang trên điện thoại. Kiểm tra quyền đăng bài, Reel và nơi xem số liệu.</li><li>Chuẩn bị dòng công khai: “Tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này.” Dùng nhãn Quan hệ đối tác trả phí khi nội dung thuộc diện phải gắn nhãn theo hướng dẫn Meta.</li></ol>
+    <h4>Shopee</h4>
+    <ol><li>Đăng nhập <a href="https://affiliate.shopee.vn/" target="_blank" rel="noopener noreferrer">Shopee Affiliate</a> bằng tài khoản sẽ nhận hoa hồng.</li><li>Đăng ký theo biểu mẫu và khai đúng kênh quảng bá khi được yêu cầu.</li><li>Kiểm tra trạng thái duyệt, hoàn thành các mục tài khoản và thanh toán được yêu cầu.</li><li>Xác định hai mục làm việc: <strong>Ưu đãi → Custom Link</strong> và <strong>Báo cáo → Báo cáo chuyển đổi</strong>.</li></ol>
+    <h4>TikTok Shop</h4>
+    <ol><li>Cập nhật TikTok, đăng nhập tài khoản làm affiliate và mở khu vực Nhà sáng tạo TikTok Shop.</li><li>Kiểm tra loại quyền. Lộ trình <strong>chỉ chia sẻ link</strong> không yêu cầu số người theo dõi tối thiểu theo hướng dẫn được đối chiếu. Quyền làm affiliate qua video hoặc LIVE có điều kiện riêng.</li><li>Hoàn thành xác minh theo ứng dụng. Trước khi xác minh độ tuổi, link chia sẻ có thể là link thường và không sinh hoa hồng.</li><li>Mở sản phẩm đủ điều kiện, vào <strong>Chia sẻ</strong> và kiểm tra tùy chọn sao chép link affiliate.</li></ol>
+    <p><strong>Bàn giao:</strong> Bảng trạng thái cả ba tài khoản, gồm đã có quyền, đang chờ và việc tiếp theo. Trong lúc chờ duyệt, tiếp tục chọn sản phẩm và quay nội dung.</p>
+    </div></details>
+    <details class="facebook-module"><summary>Module 2 · Chọn sản phẩm</summary><div class="facebook-module-body">
+    <ol><li>Chọn 3 SKU có sẵn để quay thật.</li><li>Với mỗi SKU, xác định một nhóm khách và một câu hỏi có thể trả lời bằng hình ảnh.</li><li>Mở từng sàn, ghi đúng shop, mã, biến thể, giá tại thời điểm xem, tồn kho, bảo hành và hoa hồng đang hiển thị.</li><li>Chọn sản phẩm có hàng, đủ điều kiện affiliate và có thể chứng minh lợi ích. Mức hoa hồng là một tiêu chí cùng với nhu cầu khách và chất lượng trang sản phẩm.</li></ol>
+    <div class="facebook-table"><table><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Câu hỏi thực hành</th><th scope="col">Cảnh cần quay</th></tr></thead><tbody><tr><td>Bếp từ</td><td>Bộ nồi hiện có dùng được không?</td><td>Thử một nồi tương thích và quay cách kiểm tra đáy nồi</td></tr><tr><td>Nồi cơm điện</td><td>Lòng nồi dễ tháo và vệ sinh không?</td><td>Tháo lòng nồi rồi quay thao tác vệ sinh</td></tr><tr><td>Chảo inox</td><td>Kích thước có vừa mặt bếp không?</td><td>Đo miệng và đáy chảo rồi đặt thử lên bếp</td></tr></tbody></table></div>
+    <p><strong>Bàn giao:</strong> 3 SKU, mỗi SKU có một chân dung khách hàng, một lý do mua và một cảnh quay chứng minh.</p>
+    </div></details>
+    <details class="facebook-module"><summary>Module 3 · Tạo link và kiểm tra đích đến</summary><div class="facebook-module-body">
+    <h4>Shopee</h4>
+    <ol><li>Mở URL đúng sản phẩm.</li><li>Vào <strong>Shopee Affiliate → Ưu đãi → Custom Link</strong>.</li><li>Dán URL sản phẩm, bấm <strong>Lấy link</strong>, rồi sao chép link affiliate đầu ra.</li><li>Ghi link vào bảng nội dung. Nếu công cụ có trường mã theo dõi, dùng mã như FB_REEL_BEP01_A.</li></ol>
+    <h4>TikTok Shop</h4>
+    <ol><li>Mở đúng sản phẩm đủ điều kiện trên ứng dụng TikTok đã xác minh.</li><li>Bấm <strong>Chia sẻ</strong>, chọn sao chép link affiliate hoặc chọn Facebook trong luồng chia sẻ được hỗ trợ.</li><li>Ghi link vào bảng nội dung. Giữ nguyên URL do sàn tạo.</li></ol>
+    <h4>Kiểm thử trước khi đăng</h4>
+    <ol><li>Tạo link cho cùng một SKU trên cả hai sàn nếu đủ điều kiện.</li><li>Đặt link đúng vị trí khách sẽ bấm. Từ thiết bị khác, mở bài hoặc bản xem trước rồi bấm từ chính vị trí đó.</li><li>Xác nhận đúng sàn, shop, SKU và biến thể đang bán. Ghi ngày kiểm tra.</li><li>Lưu bằng chứng link được tạo từ công cụ affiliate. Mở được trang chỉ chứng minh đường dẫn hoạt động. Đơn được ghi nhận phải đối chiếu trong báo cáo sàn.</li></ol>
+    </div></details>
+    <details class="facebook-module"><summary>Module 4 · Quay và đăng Facebook</summary><div class="facebook-module-body">
+    <p>Mỗi SKU làm ba góc nội dung: giải đáp thắc mắc, thử thực tế và hướng dẫn chọn.</p>
+    <div class="facebook-table"><table><thead><tr><th scope="col">Thời lượng minh họa</th><th scope="col">Việc cần làm</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>0–3 giây</td><td>Đặt câu hỏi hoặc cho thấy kết quả</td><td>“Đổi sang bếp từ có phải thay hết bộ nồi?”</td></tr><tr><td>3–15 giây</td><td>Quay thao tác và kết quả thật</td><td>Quay đáy nồi, đặt nồi tương thích và quan sát bếp hoạt động</td></tr><tr><td>15–25 giây</td><td>Nêu kết luận trong phạm vi đã thử</td><td>“Chiếc nồi trong video dùng được với mẫu bếp này.”</td></tr><tr><td>Cuối video</td><td>Chỉ rõ vị trí link</td><td>“Bấm link trong bài để xem đúng mẫu và giá hiện tại.”</td></tr></tbody></table></div>
+    <ol><li>Xem lại chữ, âm thanh, mã sản phẩm và cảnh chứng minh trên điện thoại.</li><li>Viết caption gồm câu hỏi, kết quả thực tế, lời kêu gọi và dòng công khai affiliate.</li><li>Đặt link ở vị trí khách thấy và bấm được. Nếu quảng bá trong nhóm, đọc nội quy trước khi đăng.</li><li>Ghi URL bài, mã nội dung, SKU, sàn, giờ đăng và vị trí link.</li></ol>
+    <p><strong>Mẫu caption</strong></p>
+    <blockquote>Đổi sang bếp từ có phải thay cả bộ nồi? Tôi thử với chiếc nồi trong video để anh chị biết cách kiểm tra trước khi mua.<br>Xem đúng mẫu bếp và giá hiện tại → [link affiliate]<br>Tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này.</blockquote>
+    <p><strong>Bàn giao:</strong> 3 bài có góc nội dung khác nhau và link hoạt động đúng như lời hướng dẫn.</p>
+    </div></details>
+    <details class="facebook-module"><summary>Module 5 · Landing page</summary><div class="facebook-module-body">
+    <ul><li>Dùng link trực tiếp khi khách đã sẵn sàng xem sản phẩm.</li><li>Dùng landing page khi khách cần xem thông số, bằng chứng thử và thông tin để chọn.</li><li>Với phần mềm Vũ Gia hiện tại, mỗi trang có một nút mua. Tạo mỗi trang cho một sàn nếu cần thử cả hai.</li></ul>
+    <ol><li>Vào tab <strong>Tạo landing page</strong>. Nhập thương hiệu, tên, mô tả, lợi ích, giá và ảnh.</li><li>Đặt CTA rõ đích đến, ví dụ <strong>Xem trên Shopee</strong>. Dán link affiliate làm URL của nút.</li><li>Xem trước, tải HTML và đăng trang lên hosting.</li><li>Kiểm thử <strong>bài Facebook → landing page → đúng sản phẩm</strong> trên điện thoại.</li><li>Ghi riêng biến thể dẫn thẳng và qua trang. Dùng số từ Facebook, sàn và công cụ đo của hosting nếu có.</li></ol>
+    </div></details>
+    <details class="facebook-module"><summary>Module 6 · Đo và đối soát</summary><div class="facebook-module-body">
+    <p>Mỗi dòng nhật ký là một nội dung, một sàn và một kỳ báo cáo.</p>
+    <div class="facebook-table"><table><thead><tr><th scope="col">Nhóm số liệu</th><th scope="col">Trường cần lưu</th></tr></thead><tbody><tr><td>Nội dung</td><td>Mã, URL bài, SKU, sàn, CTA, ngày đăng</td></tr><tr><td>Facebook hoặc landing page</td><td>Lượt tiếp cận, lượt bấm ra ngoài nếu có</td></tr><tr><td>Sàn</td><td>Click affiliate, đơn hoặc mặt hàng ghi nhận theo trường khả dụng, trạng thái đơn, hoa hồng ước tính và đã xác nhận</td></tr><tr><td>Chi phí</td><td>Mẫu, sản xuất nội dung và quảng cáo nếu có</td></tr></tbody></table></div>
+    <p>Shopee: <strong>Báo cáo → Báo cáo chuyển đổi</strong>, chọn kỳ và xuất dữ liệu khi cần. TikTok: xem số liệu trong khu vực phân tích dành cho nhà sáng tạo theo loại tài khoản. Nếu sàn chỉ cung cấp số tổng, báo cáo ở cấp tổng.</p>
+    <ul><li><strong>Tỷ lệ bấm ra ngoài</strong> = lượt bấm ra ngoài ÷ lượt tiếp cận của cùng bài và kỳ.</li><li><strong>Tỷ lệ chuyển đổi</strong> = đơn được ghi nhận ÷ click affiliate có cùng phạm vi và kỳ.</li><li><strong>Kết quả ròng</strong> = hoa hồng đã xác nhận − chi phí trực tiếp của thử nghiệm.</li></ul>
+    <p>Ví dụ giả định: 5.000 lượt tiếp cận và 150 lượt bấm ra ngoài cho tỷ lệ 3%. Sàn ghi 120 click affiliate và 6 đơn cùng phạm vi, tương đương 5%. Hoa hồng xác nhận 180.000 đồng trừ chi phí 100.000 đồng còn 80.000 đồng.</p>
+    <div class="facebook-table"><table><thead><tr><th scope="col">Hiện tượng</th><th scope="col">Kiểm tra</th><th scope="col">Thử sửa</th></tr></thead><tbody><tr><td>Ít người xem</td><td>Cảnh mở và câu hỏi có sát nhu cầu?</td><td>Đổi 3 giây đầu</td></tr><tr><td>Nhiều người xem, ít người bấm</td><td>CTA và vị trí link có rõ?</td><td>Làm rõ lý do và nơi bấm</td></tr><tr><td>Facebook có click, sàn thiếu dữ liệu</td><td>Link affiliate có đúng, kỳ báo cáo có khớp?</td><td>Bấm lại từ bài và kiểm tra sau khi báo cáo cập nhật</td></tr><tr><td>Có click, ít đơn</td><td>Đúng biến thể, giá và tồn kho?</td><td>Đổi một yếu tố, ví dụ chọn biến thể còn hàng</td></tr><tr><td>Có đơn, hoa hồng xác nhận thấp</td><td>Đơn chờ, hủy, hoàn hoặc có điều kiện khác?</td><td>Đối soát trạng thái đơn trong sàn</td></tr></tbody></table></div>
+    </div></details>
+    <details class="facebook-module"><summary>Module 7 · Tối ưu và bàn giao cấp Master</summary><div class="facebook-module-body">
+    <ol><li>Viết một giả thuyết có thể đo. Ví dụ cảnh thử bếp ở đầu video giúp tăng lượt bấm ra ngoài.</li><li>Chỉ đổi một yếu tố mỗi thử nghiệm. Chốt SKU, sàn, đích đến, kỳ đo và chỉ số trước khi đăng.</li><li>Ghi những thay đổi về giá, tồn kho và ưu đãi có thể ảnh hưởng kết quả.</li><li>Nhân rộng nội dung có hiệu quả lặp lại. Kiểm tra link và tồn kho trước mỗi lần đăng.</li><li>Trước khi chạy quảng cáo, xác minh điều khoản về lưu lượng trả phí và đích đến của chương trình. Theo dõi cả chi phí và hoa hồng đã xác nhận.</li><li>Viết hướng dẫn bàn giao một trang: ai chọn SKU, ai tạo link, ai kiểm tra bài, ai đối soát và ai xử lý khi link sai hoặc hết hàng.</li></ol>
+    </div></details>
+    <details class="facebook-module"><summary>Lịch thực hành 30 ngày</summary><div class="facebook-module-body">
+    <div class="facebook-table"><table><thead><tr><th scope="col">Ngày</th><th scope="col">Công việc</th><th scope="col">Bàn giao</th></tr></thead><tbody><tr><td>1–3</td><td>Thiết lập Facebook, đăng ký hai sàn và kiểm tra quyền</td><td>Bảng trạng thái tài khoản</td></tr><tr><td>4–6</td><td>Chọn 3 SKU và kiểm tra ưu đãi, tồn kho, hoa hồng</td><td>3 SKU và 9 góc nội dung</td></tr><tr><td>7–10</td><td>Tạo link, quay và đăng nhóm bài đầu</td><td>Danh mục link và 3 nội dung</td></tr><tr><td>11–15</td><td>Tạo landing page và thử một luồng dẫn từ Facebook</td><td>Trang đã kiểm thử trên điện thoại</td></tr><tr><td>16–20</td><td>Đăng thêm nội dung và chạy hai thử nghiệm</td><td>Tổng cộng 10 nội dung, nhật ký thử nghiệm</td></tr><tr><td>21–27</td><td>Đối soát và chẩn đoán điểm nghẽn</td><td>Bảng dữ liệu và 3 vấn đề cần sửa</td></tr><tr><td>28–30</td><td>Trình bày kết quả và bàn giao</td><td>Báo cáo cuối khóa và hướng dẫn một trang</td></tr></tbody></table></div>
+    </div></details>
+    <details class="facebook-module"><summary>Chấm điểm</summary><div class="facebook-module-body">
+    <div class="facebook-table"><table><thead><tr><th scope="col">Hạng mục</th><th scope="col">Điểm</th></tr></thead><tbody><tr><td>Thiết lập và nhận diện quyền của từng tài khoản</td><td>15</td></tr><tr><td>Tạo và kiểm tra link đúng quy trình trên điện thoại</td><td>25</td></tr><tr><td>10 nội dung có CTA rõ và công khai affiliate</td><td>20</td></tr><tr><td>Đối soát và tính chỉ số từ dữ liệu sẵn có</td><td>25</td></tr><tr><td>Chẩn đoán lỗi và bàn giao vận hành</td><td>15</td></tr></tbody></table></div>
+    <p><strong>Đạt khóa:</strong> từ 80/100, các link nộp được tạo đúng quy trình. <strong>Đạt cấp Master:</strong> từ 90/100, trình bày hai thử nghiệm có dữ liệu, xử lý ít nhất một lỗi vận hành và hướng dẫn được người khác làm lại. Nếu tài khoản chưa duyệt hoặc dữ liệu chưa đủ, bổ sung phần kiểm tra thực tế sau khi có quyền và số liệu.</p>
+    </div></details>
+    <details class="facebook-module"><summary>Hướng dẫn chính thức</summary><div class="facebook-module-body">
+    <ul><li><a href="https://seller-vn.tiktok.com/university/essay?course_type=1&amp;knowledge_id=6837838528808705&amp;lang=vi-VN" target="_blank" rel="noopener noreferrer">TikTok Shop Việt Nam – Đăng ký nhà sáng tạo tiếp thị liên kết</a></li><li><a href="https://seller-vn.tiktok.com/university/essay?course_type=1&amp;identity=1&amp;knowledge_id=1679024774448913&amp;role=1" target="_blank" rel="noopener noreferrer">TikTok Shop Việt Nam – Hướng dẫn link tiếp thị liên kết và số liệu</a></li><li><a href="https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&amp;identity=1&amp;knowledge_id=104015979497218" target="_blank" rel="noopener noreferrer">TikTok Shop Việt Nam – Điều kiện hưởng quyền thương mại điện tử</a></li><li><a href="https://help.shopee.vn/portal/4/article/91992" target="_blank" rel="noopener noreferrer">Shopee – Câu hỏi thường gặp về KOL/KOC Affiliate</a></li><li><a href="https://help.shopee.vn/portal/10/article/152867" target="_blank" rel="noopener noreferrer">Shopee – Hướng dẫn sử dụng hệ thống Affiliate</a></li><li><a href="https://business-auth.facebook.com/business/learn/lessons/facebook-affiliate-partnerships" target="_blank" rel="noopener noreferrer">Meta – Facebook Affiliate Partnerships cho nhà sáng tạo</a></li></ul>
+    </div></details>
   </section>
   <section id="v-thi" class="hide"></section>
   <section id="v-giang-vien" class="hide"></section>
@@ -731,7 +808,7 @@ $('v-tach-video').addEventListener('click',async e=>{const b=e.target.closest('b
     try{await dl.save({filename:`${VS.name}-clip-${String(Number(d.vsdl)+1).padStart(2,'0')}.${c.ext}`,data:c.blob});b.textContent='Đã tải'}catch(err){if(err?.code!=='declined')b.textContent=err?.code==='rate_limited'?'Đợi chút rồi bấm lại':err?.code==='host_unavailable'?'Mở trên máy tính để tải':'Không tải được'}}
 });
 $('v-tach-video').addEventListener('change',e=>{const t=e.target;if(t.dataset.sg){const g=VS.segs[t.dataset.i];if(!g)return;if(t.dataset.sg==='t')g.t=t.value;else{const v=toSec(t.value);if(!isNaN(v))g[t.dataset.sg]=Math.max(0,Math.min(v,VS.dur||v));}renderSegs()}});
-const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','tai-khoan','landing','thi','giang-vien'];
+const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','tai-khoan','landing','affiliate-facebook','thi','giang-vien'];
 function view(){let h=location.hash.slice(1);if(!VIEWS.includes(h)||(h==='giang-vien'&&$('tabT').classList.contains('hide')))h='hoc';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==h));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
   if(h==='hoc'){renderMods();renderModule()}if(h==='lo-trinh')renderRoad();if(h==='theo-doi')renderTrack();if(h==='ai')renderAI();if(h==='thi')renderExam();if(h==='giang-vien')renderTeacher();return h}

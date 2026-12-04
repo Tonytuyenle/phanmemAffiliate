@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học viện đào tạo Vũ Gia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, clear and encouraging
+   IDEA a creator's studio dashboard: a dark top band like a phone screen, the course as a progress track
+   PICTURE segmented progress track of 7 modules + exam, and a 30-day streak strip, live
+   COLOUR near-black band in both themes, cyan for done, hot pink for actions; white or ink ground below
+   TYPE Be Vietnam Pro 800 for titles, 400/600 for text (full Vietnamese support)
+   LAYOUT band on top; tabs; module list left + lesson right on laptop, stacked chips + lesson on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e12);--ink:light-dark(#16161d,#ececf1);--mute:light-dark(#5d5d6b,#a3a3b2);--line:light-dark(#e3e3ea,#2a2a33);--soft:light-dark(#f5f5f8,#17171d);--pink:light-dark(#d81b47,#ff3d68);--done:light-dark(#08807c,#25f4ee);--doneSoft:light-dark(#e2f7f6,#0f2e2e);--bad:light-dark(#c0322b,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.band{background:#0f0f14;color:#f2f2f6;padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);max-width:1240px;margin:auto;align-items:end}
+.band h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.band p{margin:10px 0 0;color:#b8b8c6;max-width:52ch}
+.who{margin-top:14px;font-size:14px;color:#b8b8c6}
+.big{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.big b{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;color:#25f4ee}
+.big span{color:#b8b8c6;font-size:15px}
+.track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.seg{background:none;border:0;padding:0;color:inherit;text-align:left}
+.seg i{display:block;height:14px;border-radius:4px;background:#2a2a35;overflow:hidden}
+.seg i u{display:block;height:100%;background:#25f4ee;text-decoration:none;transition:width .5s}
+.seg.exam i u{background:#ff3d68}
+.seg small{display:block;font-size:13px;color:#b8b8c6;margin-top:4px;white-space:nowrap}
+.streak{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin-top:16px}
+.streak i{aspect-ratio:1;border-radius:3px;background:#24242e}
+.streak i.on{background:#25f4ee}
+.streak i.today{outline:2px solid #ff3d68;outline-offset:1px}
+.slab{font-size:13px;color:#b8b8c6;margin-top:6px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs a.on{color:var(--ink);border-color:var(--pink)}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 64px}
+.status{font-size:13px;color:var(--mute);margin:0 0 18px}
+.learn{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mods{display:flex;flex-direction:column;gap:6px;position:sticky;top:64px}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:var(--ink);min-height:44px}
+.mod:hover{background:var(--soft)}
+.mod.on{background:var(--soft);border-color:var(--line)}
+.mod .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line)}
+.mod.full .n{background:var(--done);color:var(--bg)}
+.mod b{font-weight:600;font-size:15px;line-height:1.3}
+.mod .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.mod .bar u{display:block;height:100%;background:var(--done)}
+.head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.head h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink);font-weight:600}
+.lead{font-size:17px;margin:14px 0 0;max-width:68ch}
+.lesson{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.lesson.ok{border-color:var(--done);background:var(--doneSoft)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson h3{font-size:19px;font-weight:600}
+.lesson .body{max-width:70ch}
+.lesson ul,.lesson ol{padding-left:22px;margin:10px 0}
+.lesson h5{font-size:16px;font-weight:800;margin:18px 0 6px}
+.sum{background:var(--soft);border-radius:10px;padding:4px 16px;margin:12px 0 4px}
+.sum>b{display:block;font-size:13px;color:var(--mute);padding-top:8px}
+.ex{border-left:4px solid var(--done);background:var(--doneSoft);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:15px}
+.fig{margin:14px 0 6px}.fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.reel{display:flex;gap:18px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px;margin:12px 0}
+.reel canvas{width:min(240px,45vw);aspect-ratio:9/16;border-radius:16px;background:#000;cursor:pointer;flex:none}
+.reel-side{flex:1;min-width:0}.reel-side p{margin:6px 0}.reel-side .mute{color:var(--mute);font-size:13px}
+.reel-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}.rmsg{color:var(--mute)}
+@media(max-width:520px){.reel{flex-direction:column}.reel canvas{width:100%}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-top:16px}
+.plan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.plan table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px}
+.plan th,.plan td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+.plan th{font-weight:600}
+.lesson li{margin:4px 0}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+.lesson th{font-weight:600}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ok{background:var(--done);border-color:var(--done);color:var(--bg)}
+h4{font-size:20px;font-weight:800;margin:30px 0 12px;letter-spacing:-.01em}
+.checks{list-style:none;padding:0;margin:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;margin-top:2px;accent-color:var(--done);flex:none}
+.checks .dn span{text-decoration:line-through;color:var(--mute)}
+.q{margin:0 0 20px}
+.q p{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px}
+.opt:hover:enabled{border-color:var(--ink)}
+.opt.right{border-color:var(--done);background:var(--doneSoft)}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.why{font-size:15px;color:var(--mute);margin:8px 0 0}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--soft);margin-top:8px}
+.score b{font-size:22px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.week{border:1px solid var(--line);border-radius:12px;padding:16px}
+.week.hot{border-color:var(--pink)}
+.week h3{font-size:18px;font-weight:800}
+.week .d{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.gate{margin-top:10px;font-size:14px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:720px}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--mute);font-size:14px;font-weight:600;min-height:40px}
+.day.on{background:var(--done);border-color:var(--done);color:var(--bg)}
+.day.today{outline:2px solid var(--pink);outline-offset:1px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;background:var(--soft);padding:16px;border-radius:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form input{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);color:var(--ink);width:100%}
+.scroll{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+table.data th,table.data td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.data th{font-weight:600;color:var(--mute);font-size:14px}
+table.data td.r,table.data th.r{text-align:right;font-variant-numeric:tabular-nums}
+table.data tfoot td{font-weight:800;border-bottom:0}
+.x{background:none;border:0;color:var(--mute);min-width:44px;min-height:44px;font-size:20px}
+.empty{color:var(--mute);padding:20px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute);font-size:14px}
+.kpi b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.cert{border:2px solid var(--done);border-radius:14px;padding:20px;margin-top:20px;background:var(--doneSoft)}
+.hide{display:none!important}
+.ai{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tools{display:flex;flex-direction:column;gap:6px;position:sticky;top:64px}
+.tool{text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:var(--ink);min-height:44px}
+.tool b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.tool span{font-size:13px;color:var(--mute)}
+.tool:hover{background:var(--soft)}
+.tool.on{background:var(--soft);border-color:var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fields .w{grid-column:1/-1}
+.fields input,.fields select,.fields textarea,.chatf textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);width:100%;font:inherit;font-size:16px}
+.fields textarea{min-height:130px;resize:vertical}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.out{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:18px}
+.out h5{font-size:17px;font-weight:800;margin:16px 0 6px}
+.out h5:first-child{margin-top:0}
+.out p{margin:6px 0}
+.out ul,.out ol{padding-left:22px;margin:6px 0}
+.out table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.out th,.out td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+.out th{font-weight:600}
+.think{color:var(--mute)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow:auto;padding:2px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;background:var(--soft)}
+.msg.me{align-self:flex-end;background:var(--pink);color:#fff;white-space:pre-wrap}
+.msg p{margin:4px 0}
+.msg ul,.msg ol{padding-left:20px;margin:4px 0}
+.chatf{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.chatf textarea{min-height:48px;max-height:160px;resize:vertical}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sugg .btn{font-weight:500;font-size:14px}
+.drop{display:grid;place-items:center;border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;min-height:130px}
+.drop:hover,.drop.over{border-color:var(--pink)}
+.drop b{font-size:18px}
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,32px);align-items:start;margin-top:18px}
+.vwrap video{width:100%;max-height:64vh;background:#000;border-radius:12px;display:block}
+.radio{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.radio label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.radio input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}
+.inl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:16px}
+table.segs{border-collapse:collapse;width:100%;margin-top:10px}
+table.segs th{font-size:14px;color:var(--mute);font-weight:600;text-align:left;padding:6px 6px 6px 0}
+table.segs td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.segs input{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);width:100%;font-size:16px}
+table.segs .tm{width:86px}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.clip{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start}
+.clip video{width:100%;max-height:380px;background:#000;border-radius:8px}
+.clip b{font-size:15px}
+.clip .cap{font-size:14px;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.pbar u{display:block;height:100%;background:var(--pink);text-decoration:none}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.icard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.icard.soft{background:var(--soft)}
+.icard h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
+.icard p{margin:0;color:var(--mute);font-size:15px}
+.icard ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+.icard li{margin:4px 0}
+.icard .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--pink);text-decoration:none;align-self:flex-start}
+.icard .go:hover{text-decoration:underline}
+.badge{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;background:var(--doneSoft);color:var(--done);font-size:13px;font-weight:800;flex:none}
+@media(max-width:720px){.igrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.vwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.ai{grid-template-columns:minmax(0,1fr)}.tools{flex-direction:row;overflow-x:auto;position:static;padding-bottom:6px}.tool{flex:none;width:190px}}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.msg{max-width:100%}}
+@media(max-width:900px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.learn{grid-template-columns:minmax(0,1fr)}.mods{flex-direction:row;overflow-x:auto;position:static;padding-bottom:6px}.mod{flex:none;width:200px}}
+@media(max-width:560px){.weeks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(6,minmax(0,1fr))}.track{gap:4px}.seg small{font-size:12px}.streak{gap:2px}}
+@media(prefers-reduced-motion:reduce){.seg i u{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Học viện đào tạo Vũ Gia</h1>
+      <p>Khóa Affiliate TikTok Shop: 7 module, lộ trình thực hành 30 ngày, bài thi cuối khóa và 8 ứng dụng AI hỗ trợ viết kịch bản, soát vi phạm, phân tích số liệu.</p>
+      <div class="who" id="who">Tiến độ đang lưu trên trình duyệt này.</div>
+    </div>
+    <div>
+      <div class="big"><b id="pct">0%</b><span id="pctTxt">hoàn thành khóa học</span></div>
+      <div class="track" id="track"></div>
+      <div class="streak" id="streak" aria-label="30 ngày thực hành"></div>
+      <div class="slab" id="slab"></div>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#gioi-thieu" data-v="gioi-thieu">Giới thiệu</a>
+  <a href="#hoc" data-v="hoc">Bài học</a>
+  <a href="#lo-trinh" data-v="lo-trinh">Lộ trình 30 ngày</a>
+  <a href="#theo-doi" data-v="theo-doi">Bảng theo dõi</a>
+  <a href="#ai" data-v="ai">Ứng dụng AI</a>
+  <a href="#tach-video" data-v="tach-video">Tách video</a>
+  <a href="#thi" data-v="thi">Thi cuối khóa</a>
+  <a href="#giang-vien" data-v="giang-vien" class="hide" id="tabT">Giảng viên</a>
+</nav>
+<main>
+  <p class="status" id="status"></p>
+  <section id="v-gioi-thieu" class="hide">
+    <div class="head">
+      <h2>Giới thiệu phần mềm &amp; Lợi ích khóa học Vũ Gia</h2>
+      <p class="lead">Phần mềm đào tạo của <b>Học viện đào tạo Vũ Gia</b> là không gian học tập và thực hành tập trung cho người làm Affiliate TikTok Shop: kết hợp giáo trình 7 module, lộ trình 30 ngày theo từng mốc, bảng đo lường số liệu, công cụ tách video 9:16 và 8 ứng dụng AI bám sát bài giảng.</p>
+      <div class="acts">
+        <a class="btn pri" href="#hoc">Vào học Module 1 →</a>
+        <a class="btn" href="#lo-trinh">Xem lộ trình 30 ngày</a>
+        <a class="btn" href="#ai">Mở ứng dụng AI</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>Giáo trình thực chiến</small><b>7 module</b><span class="note" style="margin:4px 0 0">29 bài học · 11 buổi</span></div>
+      <div class="kpi"><small>Kỷ luật triển khai</small><b>30 ngày</b><span class="note" style="margin:4px 0 0">4 tuần · 4 mốc đầu ra</span></div>
+      <div class="kpi"><small>Trợ lý nội dung</small><b>8 công cụ AI</b><span class="note" style="margin:4px 0 0">Kịch bản · Soát lỗi · KPI</span></div>
+      <div class="kpi"><small>Chuẩn đầu ra</small><b>Đơn thật</b><span class="note" style="margin:4px 0 0">≥ 10 video · thi ≥ 7/10</span></div>
+    </div>
+
+    <h4>6 phân hệ tích hợp trong phần mềm</h4>
+    <div class="igrid">
+      <article class="icard soft">
+        <h3><span class="badge">1</span>Bài học trực quan &amp; Video mẫu</h3>
+        <p>7 module gồm tóm tắt, giảng giải chi tiết, ví dụ minh họa, lỗi thường gặp, bài tập thực hành tại lớp, 29 hình minh họa và các video hoạt hình 9:16 phát trực tiếp hoặc tải về tham khảo.</p>
+        <a class="go" href="#hoc">Mở tab Bài học →</a>
+      </article>
+      <article class="icard soft">
+        <h3><span class="badge">2</span>Lộ trình 30 ngày &amp; Nhật ký thực hành</h3>
+        <p>Chia rõ 4 tuần với các mốc phải đạt trước khi sang tuần tiếp theo (đủ điều kiện affiliate, có đơn đầu tiên, tìm ra sản phẩm thắng, hoàn tất báo cáo 30 ngày) và bảng điểm danh 30 ngày.</p>
+        <a class="go" href="#lo-trinh">Mở Lộ trình 30 ngày →</a>
+      </article>
+      <article class="icard soft">
+        <h3><span class="badge">3</span>Bảng theo dõi số liệu &amp; Chẩn đoán</h3>
+        <p>Ghi nhận lượt xem, tỷ lệ xem hết, CTR, số đơn và hoa hồng từng video. Hệ thống tự tổng hợp KPI và gợi ý khâu cần sửa (Hook, CTA, Sản phẩm hay Nhân bản).</p>
+        <a class="go" href="#theo-doi">Mở Bảng theo dõi →</a>
+      </article>
+      <article class="icard soft">
+        <h3><span class="badge">4</span>Bộ 8 ứng dụng AI bám sát giáo trình</h3>
+        <p>Gồm Trợ lý học tập và 7 công cụ: Viết kịch bản video, Chấm điểm kịch bản, Kiểm tra vi phạm, Đánh giá sản phẩm theo 6 tiêu chí, Kịch bản livestream, Caption &amp; hashtag, và Phân tích số liệu.</p>
+        <a class="go" href="#ai">Mở Ứng dụng AI →</a>
+      </article>
+      <article class="icard soft">
+        <h3><span class="badge">5</span>Tách video thành clip ngắn 9:16</h3>
+        <p>Cắt video dài hoặc bản ghi livestream thành các clip 15–60 giây ngay trên trình duyệt mà không tải file lên máy chủ ngoài, hỗ trợ AI gợi ý mốc cắt, hook và caption.</p>
+        <a class="go" href="#tach-video">Mở Tách video →</a>
+      </article>
+      <article class="icard soft">
+        <h3><span class="badge">6</span>Thi cuối khóa &amp; Theo dõi tốt nghiệp</h3>
+        <p>Bài thi trắc nghiệm 10 câu (30/100 điểm) kết hợp 70 điểm thực hành do giảng viên chấm qua kênh, kết quả bán hàng và báo cáo 30 ngày; tự động đối chiếu 5 điều kiện tốt nghiệp.</p>
+        <a class="go" href="#thi">Mở Thi cuối khóa →</a>
+      </article>
+    </div>
+
+    <h4>7 lợi ích học viên nhận được sau khi hoàn thành khóa học</h4>
+    <div class="igrid">
+      <article class="icard">
+        <h3><span class="badge">01</span>Hiểu đúng dòng tiền &amp; bản chất Affiliate</h3>
+        <ul>
+          <li>Nắm mô hình 3 bên (Nhà bán – Creator – Người mua), tạo thu nhập mà <b>không cần nhập hàng hay xử lý vận chuyển</b>.</li>
+          <li>Phân biệt hoa hồng dự kiến với hoa hồng thực nhận, tận dụng hoa hồng mở, mục tiêu và chiến dịch của sàn.</li>
+          <li>Đọc hiểu và tự tính các chỉ số GMV, CTR, CR và tỷ lệ xem hết.</li>
+        </ul>
+      </article>
+      <article class="icard">
+        <h3><span class="badge">02</span>Sở hữu kênh TikTok chuẩn ngách &amp; lịch đăng bài bản</h3>
+        <ul>
+          <li>Biết chấm điểm chọn ngách phù hợp thay vì chọn theo cảm tính.</li>
+          <li>Hoàn thiện câu định vị kênh, 3 trụ nội dung và tối ưu hồ sơ "mặt tiền cửa hàng".</li>
+          <li>Biết cách nuôi kênh 7 ngày đầu đúng chuẩn và có sẵn kế hoạch nội dung 14 ngày.</li>
+        </ul>
+      </article>
+      <article class="icard">
+        <h3><span class="badge">03</span>Chọn đúng sản phẩm, đúng shop &amp; xin mẫu chuyên nghiệp</h3>
+        <ul>
+          <li>Thành thạo bộ lọc <b>6 tiêu chí chọn sản phẩm</b> để tránh hàng hoàn cao hoặc rủi ro chính sách.</li>
+          <li>Lập được danh sách 10 sản phẩm thử nghiệm và viết tin nhắn xin mẫu thuyết phục với nhà bán.</li>
+          <li>Áp dụng quy tắc 3–5 video cho mỗi sản phẩm để kiểm chứng nhu cầu thật.</li>
+        </ul>
+      </article>
+      <article class="icard">
+        <h3><span class="badge">04</span>Thành thạo sản xuất video bán hàng &amp; livestream</h3>
+        <ul>
+          <li>Viết kịch bản theo cấu trúc 4 phần (Hook 0–3s, Vấn đề, Giải pháp + chứng minh, CTA), áp dụng 10 mẫu hook và 5 định dạng video.</li>
+          <li>Tự quay dựng bằng điện thoại đảm bảo âm thanh rõ, ánh sáng đủ, khung dọc 9:16 và đăng tối thiểu 10 video gắn giỏ.</li>
+          <li>Vận hành được vòng live 10–15 phút, giữ tương tác và chạy buổi live thử 30 phút.</li>
+        </ul>
+      </article>
+      <article class="icard">
+        <h3><span class="badge">05</span>Biết đọc số liệu để tự tối ưu &amp; nhân bản video thắng</h3>
+        <ul>
+          <li>Tự chẩn đoán video yếu ở khâu nào theo phễu (giữ người xem, CTR, CR hay hoàn đơn).</li>
+          <li>Triển khai thử nghiệm A/B đúng nguyên tắc (chỉ đổi 1 yếu tố mỗi lần) và nhân bản biến thể cho video ra đơn.</li>
+          <li>Biết tính điểm hòa vốn trước khi dùng quảng cáo hoặc cấp mã ủy quyền cho nhà bán.</li>
+        </ul>
+      </article>
+      <article class="icard">
+        <h3><span class="badge">06</span>Làm nghề an toàn, trung thực &amp; đúng quy định</h3>
+        <ul>
+          <li>Hình thành thói quen rà soát <b>Checklist 5 mục trước khi đăng</b> để tránh nói quá công dụng, dẫn ra ngoài sàn hoặc mất quyền gắn giỏ.</li>
+          <li>Hiểu trách nhiệm người giới thiệu sản phẩm: dùng thử thật và kiểm tra giấy tờ cơ bản.</li>
+          <li>Biết lưu sao kê hoa hồng và ghi chép thu chi hằng tháng phục vụ kê khai thuế đúng quy định.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="cert">
+      <h3>07 · Chuẩn đầu ra kiểm chứng thực tế &amp; bộ công cụ đồng hành sau khóa học</h3>
+      <p style="margin:8px 0">Học viên tốt nghiệp khi đáp ứng đủ 5 điều kiện đo lường trực tiếp trên phần mềm:</p>
+      <ul style="margin:6px 0 0;padding-left:20px">
+        <li>Hoàn thành toàn bộ bài học và đạt kiểm tra nhanh ở cả 7 module (tối thiểu 2/3 câu mỗi module).</li>
+        <li>Ghi nhận ít nhất <b>10 video</b> vào Bảng theo dõi và có <b>ít nhất 1 đơn hàng thật</b>.</li>
+        <li>Đạt từ <b>7/10</b> bài thi lý thuyết cuối khóa (kết hợp 70 điểm đánh giá kênh, kết quả bán hàng và báo cáo 30 ngày).</li>
+        <li>Tiếp tục sử dụng bộ 8 công cụ AI, Bảng theo dõi và Công cụ tách video để duy trì 2 video/ngày, live 3 buổi/tuần và xin hoa hồng mục tiêu từ nhà bán.</li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <span></span>
+      <a class="btn pri" href="#hoc">Bắt đầu Module 1 →</a>
+    </div>
+  </section>
+  <section id="v-hoc"><div class="learn"><div class="mods" id="mods"></div><div id="mod"></div></div></section>
+  <section id="v-lo-trinh" class="hide"></section>
+  <section id="v-theo-doi" class="hide"></section>
+  <section id="v-ai" class="hide"><div class="ai"><div class="tools" id="tools"></div><div id="tool"></div></div></section>
+  <section id="v-tach-video" class="hide">
+    <div class="head"><h2>Tách video thành clip ngắn</h2><p class="lead">Chọn một video dài, chia thành các clip 15–60 giây để đăng TikTok. Video được xử lý ngay trên máy bạn, không tải lên đâu cả. Mỗi clip mất khoảng đúng thời lượng của nó để tách; giữ tab này mở trong lúc chạy.</p></div>
+    <label class="drop" id="vsDrop" for="vsFile"><span><b>Chọn hoặc kéo thả video vào đây</b><br><span class="note">MP4, MOV, WebM quay từ điện thoại đều được</span></span></label>
+    <input type="file" id="vsFile" accept="video/*" class="hide">
+    <div id="vsMain" class="hide">
+      <div class="vwrap">
+        <div><video id="vsVid" controls playsinline preload="metadata"></video><p class="note" id="vsInfo"></p></div>
+        <div>
+          <h4 style="margin-top:0">1. Cách tách</h4>
+          <div class="radio"><label><input type="radio" name="vsMode" id="vsModeEq" value="eq" checked>Chia đều mỗi</label><input class="inl" type="number" id="vsLen" value="30" min="5" max="180" style="width:84px"><span>giây</span><button class="btn" type="button" data-vs="split">Chia</button></div>
+          <div class="acts"><button class="btn" type="button" data-vs="add">+ Thêm đoạn từ vị trí đang xem</button><button class="btn" type="button" data-vs="clear">Xóa hết đoạn</button></div>
+          <div class="scroll"><table class="segs"><thead><tr><th>Bắt đầu</th><th>Kết thúc</th><th>Tên clip</th><th></th></tr></thead><tbody id="vsSegs"></tbody></table></div>
+          <p class="note" id="vsSegNote"></p>
+          <h4>2. AI gợi ý đoạn cắt và caption</h4>
+          <div class="fields">
+            <label>Sản phẩm trong video<input id="vsProd" placeholder="VD: Nồi chiên không dầu 5L"></label>
+            <label>Số clip muốn có<input id="vsN" type="number" min="1" max="10" value="4"></label>
+            <label class="w">Lời thoại hoặc diễn biến theo mốc thời gian (AI không xem được hình, chỉ đọc phần này)<textarea id="vsTx" placeholder="VD:&#10;0:00 Mở hộp, giới thiệu nồi&#10;0:40 Cho cánh gà vào, chỉnh 180 độ&#10;1:30 Cánh gà chín vàng, cắn thử giòn rụm&#10;2:10 Rửa lòng nồi chống dính"></textarea></label>
+          </div>
+          <div class="acts"><button class="btn pri" type="button" data-vs="ai">AI gợi ý đoạn cắt + caption</button><span class="note" id="vsAiNote" style="margin:0"></span></div>
+          <h4>3. Khung hình và tách</h4>
+          <div class="radio"><label><input type="radio" name="vsRatio" value="keep" checked>Giữ nguyên khung</label><label><input type="radio" name="vsRatio" value="916">Dọc 9:16 cho TikTok (cắt giữa)</label></div>
+          <div class="acts"><button class="btn pri" type="button" id="vsGo" data-vs="go">Tách clip</button><button class="btn hide" type="button" id="vsStop" data-vs="stop">Dừng</button><span class="note" id="vsMsg" style="margin:0"></span></div>
+        </div>
+      </div>
+      <h4>Clip đã tách</h4>
+      <div class="clips" id="vsClips"></div>
+      <p class="note">Đăng mỗi clip với hook và caption riêng. Đăng cùng một video lên nhiều kênh dễ bị coi là nội dung trùng lặp (xem Module 7).</p>
+    </div>
+  </section>
+  <section id="v-thi" class="hide"></section>
+  <section id="v-giang-vien" class="hide"></section>
+</main>
+<script src="content.js"></script>
+<script src="reel.js"></script>
+<script>
+{
+const M=[
+{id:'m1',t:'Hiểu TikTok Shop & Affiliate',d:'1 buổi',out:'Tài khoản đã đăng ký affiliate',lead:'Affiliate là bán hộ sản phẩm của nhà bán trên TikTok Shop và nhận hoa hồng trên mỗi đơn thành công, không cần nhập hàng hay xử lý vận chuyển.',
+L:[
+['Dòng tiền của một đơn affiliate','<ol><li>Nhà bán mở chương trình affiliate cho sản phẩm và đặt tỷ lệ hoa hồng.</li><li>Creator thêm sản phẩm vào phòng trưng bày, gắn giỏ hàng vào video hoặc livestream.</li><li>Người xem bấm giỏ hàng và đặt mua ngay trong TikTok.</li><li>Đơn được giao thành công và qua thời hạn đổi trả.</li><li>Hoa hồng được ghi nhận và thanh toán về tài khoản creator theo chu kỳ của sàn.</li></ol>'],
+['Điều kiện tham gia','<p>Thông thường cần đủ 18 tuổi, tài khoản cá nhân đã xác minh và đạt số người theo dõi tối thiểu. Ngưỡng follower và điều kiện thay đổi theo từng thời kỳ: kiểm tra mục TikTok Shop trong ứng dụng để có con số đúng tại thời điểm học.</p>'],
+['Các loại hoa hồng','<ul><li><b>Hoa hồng mở:</b> mọi creator đủ điều kiện đều nhận được, mức do nhà bán đặt.</li><li><b>Hoa hồng mục tiêu:</b> nhà bán mời riêng creator, thường cao hơn hoa hồng mở.</li><li><b>Chiến dịch của sàn:</b> hoa hồng thưởng thêm theo đợt sale lớn.</li></ul>'],
+['Thuật ngữ cần thuộc','<table><tr><th>Thuật ngữ</th><th>Ý nghĩa</th></tr><tr><td>GMV</td><td>Tổng giá trị đơn hàng tạo ra</td></tr><tr><td>Giỏ hàng</td><td>Liên kết sản phẩm gắn trong video hoặc live</td></tr><tr><td>Phòng trưng bày</td><td>Danh sách sản phẩm trên trang cá nhân</td></tr><tr><td>CTR</td><td>Tỷ lệ người xem bấm vào sản phẩm</td></tr><tr><td>CR</td><td>Tỷ lệ người bấm vào rồi đặt mua</td></tr><tr><td>Mẫu thử</td><td>Sản phẩm nhà bán gửi để creator quay review</td></tr></table>']],
+T:['Đăng ký tài khoản và kiểm tra điều kiện affiliate','Chụp màn hình phần TikTok Shop của mình','Viết lại dòng tiền 5 bước bằng lời của bạn'],
+Q:[['GMV là gì?',['Tổng giá trị đơn hàng tạo ra','Tỷ lệ người xem bấm vào sản phẩm','Số người theo dõi kênh'],0,'GMV đo tổng giá trị đơn hàng, chưa trừ hoàn hủy.'],
+['Hoa hồng được ghi nhận khi nào?',['Ngay khi khách bấm giỏ hàng','Khi đơn giao thành công và qua thời hạn đổi trả','Khi video đạt 1.000 lượt xem'],1,'Đơn bị hoàn hoặc hủy thì không có hoa hồng.'],
+['Hoa hồng mục tiêu khác hoa hồng mở ở điểm nào?',['Nhà bán mời riêng creator, thường cao hơn','Do sàn trả thay nhà bán','Chỉ áp dụng cho livestream'],0,'Hoa hồng mục tiêu là lời mời riêng từ nhà bán.']]},
+{id:'m2',t:'Xây dựng kênh TikTok',d:'2 buổi',out:'Kênh hoàn chỉnh + kế hoạch nội dung 2 tuần',lead:'Kênh bán được hàng là kênh có ngách rõ: người xem nhìn 3 video đầu là biết kênh dành cho ai và giúp họ việc gì.',
+L:[
+['Chọn ngách','<p>Chấm 3–5 ngách ứng viên theo 4 câu, mỗi câu 1–5 điểm, chọn ngách tổng điểm cao nhất:</p><ol><li>Mình có hiểu biết hoặc hứng thú lâu dài với ngách này không?</li><li>Sản phẩm trong ngách có nhiều trên TikTok Shop và có hoa hồng ổn không?</li><li>Sản phẩm có dễ thể hiện bằng video (trước/sau, dùng thử, so sánh) không?</li><li>Người mua trong ngách có mua lặp lại không?</li></ol><p>Ngách phổ biến cho người mới: gia dụng tiện ích, mỹ phẩm, mẹ và bé, thời trang, đồ ăn vặt, phụ kiện điện thoại.</p>'],
+['Định vị kênh','<p>Viết một câu theo mẫu: <i>“Kênh của [tên] giúp [đối tượng] [kết quả mong muốn] bằng [cách thể hiện]”</i>.</p><p>Ví dụ: “Kênh của Lan giúp mẹ bỉm tiết kiệm thời gian việc nhà bằng các món đồ gia dụng dưới 200.000đ được test thật.”</p>'],
+['Tối ưu hồ sơ','<ul><li>Ảnh đại diện rõ mặt hoặc logo dễ nhận diện</li><li>Tên kênh dễ nhớ, có từ khóa ngách</li><li>Tiểu sử nói rõ kênh dành cho ai và lý do nên theo dõi</li><li>Ghim 3 video giới thiệu tốt nhất</li><li>Phòng trưng bày sắp xếp theo nhóm sản phẩm</li></ul>'],
+['Nuôi kênh 7 ngày đầu','<ul><li>Xem, thả tim, bình luận video trong ngách 20–30 phút mỗi ngày.</li><li>Đăng 1–2 video mỗi ngày đúng ngách, chưa cần gắn giỏ.</li><li>Không dùng nhiều tài khoản trên một máy, không mua follower, không đăng lại video người khác.</li><li>Trả lời mọi bình luận.</li></ul>']],
+T:['Nộp bảng chấm điểm ngách','Viết câu định vị kênh','Tối ưu hồ sơ theo checklist','Lập lịch đăng nội dung 14 ngày'],
+Q:[['Câu nào KHÔNG nằm trong 4 tiêu chí chấm ngách?',['Sản phẩm có dễ thể hiện bằng video?','Người mua có mua lặp lại?','Ngách có ít người làm nhất?'],2,'Ngách đông người làm thường là ngách có cầu, không phải điểm trừ.'],
+['Trong 7 ngày nuôi kênh nên làm gì?',['Mua follower để nhanh đủ điều kiện','Đăng lại video viral của người khác','Tương tác video cùng ngách, đăng 1–2 video mỗi ngày'],2,'Mua follower và đăng lại video người khác đều có thể khiến kênh bị hạn chế.'],
+['Một câu định vị tốt cần nêu rõ:',['Đối tượng, kết quả họ muốn và cách kênh thể hiện','Số follower mục tiêu','Tên mọi sản phẩm sẽ bán'],0,'Định vị trả lời: kênh cho ai, giúp gì, bằng cách nào.']]},
+{id:'m3',t:'Chọn sản phẩm & nhà bán',d:'1 buổi',out:'Danh sách 10 sản phẩm thử nghiệm',lead:'Sản phẩm quyết định một nửa kết quả: video hay mà sản phẩm kém thì không ra đơn, hoặc ra đơn rồi bị hoàn.',
+L:[
+['6 tiêu chí chọn sản phẩm','<table><tr><th>Tiêu chí</th><th>Nên chọn</th><th>Nên tránh</th></tr><tr><td>Giá bán</td><td>Giá thấp đến trung bình, mua nhanh</td><td>Hàng giá cao khi kênh chưa có uy tín</td></tr><tr><td>Hoa hồng</td><td>Ổn định, có kế hoạch mục tiêu</td><td>Cao bất thường từ shop mới</td></tr><tr><td>Đánh giá shop</td><td>Điểm cao, nhiều lượt bán</td><td>Ít đánh giá, nhiều phản hồi xấu</td></tr><tr><td>Tính thể hiện</td><td>Thấy hiệu quả trong 3–5 giây</td><td>Khó cho thấy công dụng</td></tr><tr><td>Xu hướng</td><td>Đang bán tốt trong ngách</td><td>Hàng theo mùa đã hết mùa</td></tr><tr><td>Rủi ro chính sách</td><td>Hàng thông thường, giấy tờ rõ</td><td>Thực phẩm chức năng, thuốc</td></tr></table>'],
+['Nguồn tìm sản phẩm','<ul><li>Trung tâm Affiliate trong TikTok Shop: lọc theo danh mục, hoa hồng, lượt bán.</li><li>Video đang bán tốt của creator cùng ngách: sản phẩm nào lặp lại nhiều lần.</li><li>Lời mời hợp tác từ nhà bán gửi về hộp thư.</li></ul>'],
+['Xin mẫu thử và làm việc với nhà bán','<ol><li>Gửi yêu cầu mẫu kèm giới thiệu kênh: ngách, follower, lượt xem trung bình, video tốt nhất.</li><li>Nói rõ cam kết: số video và thời hạn.</li><li>Dùng thử thật ít nhất 2–3 ngày trước khi quay.</li><li>Đăng đúng hạn, gửi link video cho nhà bán, giữ liên lạc.</li></ol>'],
+['Quy tắc thử nghiệm','<p>Mỗi sản phẩm thử với 3–5 video khác hook trước khi kết luận. Không ra đơn sau 5 video thì thay; có đơn thì làm thêm biến thể video.</p>']],
+T:['Lập danh sách 10 sản phẩm: giá, hoa hồng, điểm shop, lý do chọn','Gửi ít nhất 3 yêu cầu mẫu thử'],
+Q:[['Người mới nên tránh nhóm hàng nào?',['Gia dụng có nhiều đánh giá tốt','Thực phẩm chức năng, thuốc','Phụ kiện điện thoại giá thấp'],1,'Nhóm hàng này có quy định riêng, dễ vi phạm.'],
+['Shop mới, chưa có đánh giá, hoa hồng cao bất thường. Nên:',['Nhận ngay vì hoa hồng cao','Thận trọng, ưu tiên shop có đánh giá tốt','Quay liền 10 video'],1,'Đơn hoàn nhiều thì hoa hồng cao cũng không còn.'],
+['Sau bao nhiêu video không ra đơn thì nên thay sản phẩm?',['1 video','5 video','20 video'],1,'Thử 3–5 hook khác nhau trước khi kết luận.']]},
+{id:'m4',t:'Sản xuất video bán hàng',d:'3 buổi',out:'10 video đã đăng có gắn giỏ',lead:'Video bán hàng thắng hay thua ở 3 giây đầu: hook giữ người xem, phần thân chứng minh sản phẩm, lời kêu gọi đưa họ tới giỏ hàng.',
+L:[
+['Cấu trúc video 4 phần (15–45 giây)','<ol><li><b>Hook (0–3s):</b> vấn đề, kết quả bất ngờ hoặc câu hỏi gây tò mò.</li><li><b>Vấn đề (3–8s):</b> nỗi khó chịu người xem đang gặp.</li><li><b>Giải pháp + chứng minh (8–30s):</b> dùng thử thật, cận cảnh, trước/sau.</li><li><b>Kêu gọi hành động:</b> “Bấm giỏ hàng góc trái để xem giá”, nhắc ưu đãi nếu có.</li></ol>'],
+['10 mẫu hook dùng ngay','<ul><li>“Đừng mua [sản phẩm] nếu bạn chưa xem video này.”</li><li>“Mình đã thử [số] loại, đây là cái duy nhất mình giữ lại.”</li><li>“Món đồ dưới [giá] giải quyết được [vấn đề].”</li><li>“Ai hay bị [vấn đề] thì xem cái này.”</li><li>“Trước và sau khi dùng [sản phẩm] 7 ngày.”</li><li>“Thứ mình ước biết sớm hơn khi [tình huống].”</li><li>“3 lý do mình không quay lại dùng [loại cũ] nữa.”</li><li>“Review thật: [sản phẩm] có đáng tiền không?”</li><li>“Mẹo [việc] ít người biết” (chỉ dùng con số khi có căn cứ).</li><li>Mở bằng hình ảnh kết quả, giải thích sau.</li></ul>'],
+['5 định dạng hiệu quả','<table><tr><th>Định dạng</th><th>Phù hợp</th><th>Ghi chú</th></tr><tr><td>Review dùng thử</td><td>Mọi ngách</td><td>Nói cả ưu và nhược</td></tr><tr><td>Trước / sau</td><td>Mỹ phẩm, vệ sinh, gia dụng</td><td>Cùng góc máy, cùng ánh sáng</td></tr><tr><td>Đập hộp</td><td>Công nghệ, quà tặng</td><td>Nhịp nhanh, cận cảnh</td></tr><tr><td>So sánh</td><td>Hàng nhiều lựa chọn</td><td>Trung thực, không chê sai</td></tr><tr><td>Tình huống đời thường</td><td>Gia dụng, mẹ và bé</td><td>Chuyện ngắn có vấn đề và cách giải</td></tr></table>'],
+['Quay và dựng bằng điện thoại','<ul><li>Quay dọc 9:16, ánh sáng hướng vào mặt hoặc sản phẩm.</li><li>Thu âm gần hoặc dùng mic cài áo: tiếng rõ quan trọng hơn hình đẹp.</li><li>Mỗi cảnh 1–3 giây, cắt khoảng lặng, thêm phụ đề.</li><li>Dựng bằng CapCut hoặc trình sửa của TikTok; chỉ dùng nhạc được phép dùng cho nội dung thương mại.</li></ul>'],
+['Mẫu kịch bản 30 giây','<table><tr><th>Thời gian</th><th>Hình ảnh</th><th>Lời thoại</th></tr><tr><td>0–3s</td><td>Cận cảnh kết quả</td><td>Hook</td></tr><tr><td>3–8s</td><td>Cảnh gặp vấn đề</td><td>Mô tả nỗi khó chịu</td></tr><tr><td>8–25s</td><td>Dùng thử, cận chi tiết</td><td>2–3 điểm nổi bật có chứng minh</td></tr><tr><td>25–30s</td><td>Chỉ về giỏ hàng</td><td>CTA + ưu đãi</td></tr></table>']],
+T:['Viết 10 kịch bản theo mẫu','Đăng 10 video có gắn giỏ hàng trong 2 tuần','Mỗi sản phẩm thử ít nhất 2 hook khác nhau'],
+Q:[['Hook nằm ở đâu trong video?',['0–3 giây đầu','8–25 giây','Cuối video'],0,'Người xem quyết định lướt hay xem trong vài giây đầu.'],
+['Khi quay bằng điện thoại, điều gì quan trọng hơn?',['Tiếng rõ','Hiệu ứng chuyển cảnh','Nhạc trend bất kỳ'],0,'Người xem bỏ qua video nghe không rõ nhanh hơn video hình chưa đẹp.'],
+['Video trước/sau cần:',['Cùng góc máy, cùng ánh sáng','Filter khác nhau cho rõ khác biệt','Quay ở hai nơi khác nhau'],0,'Đổi điều kiện quay khiến kết quả thiếu trung thực.']]},
+{id:'m5',t:'Livestream bán hàng',d:'2 buổi',out:'1 buổi live thử 30 phút',lead:'Livestream chốt đơn tốt vì người xem hỏi và được trả lời ngay. Người mới nên bắt đầu bằng phiên 30–60 phút, đều đặn cùng khung giờ.',
+L:[
+['Chuẩn bị trước buổi live','<ul><li>Kiểm tra quyền livestream và gắn sản phẩm</li><li>Chọn 3–5 sản phẩm, có 1 sản phẩm giá thấp để kéo đơn đầu</li><li>Có sẵn mẫu thật để dùng thử trên sóng</li><li>Giá đỡ, đèn, mạng ổn định; tắt thông báo</li><li>Đăng video báo trước giờ live 1–2 tiếng</li></ul>'],
+['Kịch bản một vòng live 10–15 phút','<ol><li><b>Chào và giữ chân (1–2 phút):</b> chào người mới, nêu ưu đãi của buổi.</li><li><b>Giới thiệu (3–5 phút):</b> vấn đề, công dụng, dùng thử trực tiếp.</li><li><b>Trả lời câu hỏi (2–3 phút):</b> đọc tên người hỏi, trả lời cụ thể.</li><li><b>Chốt đơn (2–3 phút):</b> nhắc giá, ưu đãi, hướng dẫn bấm giỏ.</li><li><b>Chuyển sản phẩm:</b> tóm tắt và sang sản phẩm tiếp theo.</li></ol>'],
+['Tương tác giữ người xem','<ul><li>Gọi tên người bình luận, cảm ơn người mua đầu tiên.</li><li>Câu hỏi đơn giản để gõ phím: “Ai da khô gõ số 1”.</li><li>Nhắc lại sản phẩm đang bán mỗi 3–5 phút.</li><li>Không nói “sắp hết hàng” hay “giảm chỉ hôm nay” nếu không đúng sự thật.</li></ul>'],
+['Sau buổi live','<p>Ghi lượt xem, thời gian xem trung bình, số đơn và sản phẩm bán chạy; xem lại bản ghi để tìm đoạn người xem rời đi.</p>']],
+T:['Viết kịch bản live cho 3 sản phẩm','Chạy 1 buổi live thử 30 phút','Nộp số liệu sau live và 3 điều cần sửa'],
+Q:[['Buổi live đầu tiên nên dài khoảng:',['30–60 phút','4–5 tiếng','5 phút'],0,'Ngắn và đều đặn tốt hơn dài và mệt.'],
+['Nên nhắc lại sản phẩm đang bán bao lâu một lần?',['Mỗi 3–5 phút','Chỉ đầu buổi','Mỗi 30 phút'],0,'Người mới vào live liên tục và cần biết đang bán gì.'],
+['Câu nào vi phạm nguyên tắc chốt đơn?',['“Sắp hết hàng” khi kho còn nhiều','Hướng dẫn bấm giỏ hàng','Nhắc ưu đãi đang có thật'],0,'Tạo khan hiếm giả là thông tin sai sự thật.']]},
+{id:'m6',t:'Đọc số liệu & tối ưu',d:'1 buổi',out:'Bảng theo dõi số liệu tuần',lead:'Mỗi tuần nhìn số liệu để biết video chết ở khâu nào: lướt qua, xem mà không bấm, hay bấm mà không mua. Rồi sửa đúng khâu đó.',
+L:[
+['Chẩn đoán theo phễu','<table><tr><th>Khâu</th><th>Dấu hiệu</th><th>Cách sửa</th></tr><tr><td>Giữ người xem</td><td>Rời đi trong 3 giây đầu</td><td>Đổi hook, đưa kết quả lên đầu</td></tr><tr><td>Bấm sản phẩm (CTR)</td><td>Xem nhiều, ít bấm giỏ</td><td>CTA rõ hơn, nói giá hoặc ưu đãi</td></tr><tr><td>Đặt mua (CR)</td><td>Bấm nhiều, ít đơn</td><td>Kiểm tra giá, đánh giá shop, ảnh sản phẩm</td></tr><tr><td>Giữ đơn</td><td>Hoàn/hủy nhiều</td><td>Bớt hứa quá, đổi shop uy tín hơn</td></tr></table>'],
+['Thử nghiệm A/B','<p>Mỗi lần chỉ đổi một yếu tố (hook, ảnh bìa, độ dài, CTA), giữ nguyên sản phẩm. So sánh sau 48–72 giờ, giữ phiên bản thắng làm mẫu.</p>'],
+['Nhân bản video thắng','<p>Video ra đơn đều: quay thêm 3–5 biến thể cùng ý, khác hook, bối cảnh, người nói; đăng vào khung giờ đông người xem nhất của kênh.</p>'],
+['Quảng cáo, chỉ khi đã có video thắng','<p>Chỉ chi tiền cho video đã ra đơn tự nhiên: tự đẩy bằng công cụ quảng bá của TikTok, hoặc cấp mã ủy quyền để nhà bán chạy quảng cáo. Bắt đầu ngân sách nhỏ, dừng nếu chi phí mỗi đơn cao hơn hoa hồng.</p>']],
+T:['Nhập ít nhất 10 video vào Bảng theo dõi','Chỉ ra khâu yếu nhất của từng video','Chạy 1 thử nghiệm A/B'],
+Q:[['Lượt xem cao nhưng ít người bấm giỏ: sửa gì trước?',['Đổi shop','Làm CTA rõ hơn, nói giá hoặc ưu đãi','Chạy quảng cáo ngay'],1,'Đây là lỗi ở khâu bấm sản phẩm (CTR).'],
+['Thử nghiệm A/B đúng cách là:',['Mỗi lần chỉ đổi một yếu tố','Đổi cả sản phẩm và hook cùng lúc','So sánh sau 2 giờ'],0,'Đổi nhiều thứ một lúc thì không biết điều gì tạo ra khác biệt.'],
+['Khi nào nên dùng ngân sách quảng cáo?',['Cho video đã ra đơn tự nhiên','Cho video mới đăng chưa có view','Ngay ngày đầu lập kênh'],0,'Quảng cáo khuếch đại video đã chứng minh được hiệu quả.']]},
+{id:'m7',t:'Chính sách & tránh vi phạm',d:'1 buổi',out:'Checklist kiểm duyệt trước khi đăng',lead:'Một lần vi phạm nặng có thể khiến kênh mất quyền gắn giỏ hàng, nên mọi video cần qua checklist trước khi đăng.',
+L:[
+['Các lỗi vi phạm phổ biến','<table><tr><th>Lỗi</th><th>Ví dụ</th><th>Làm đúng</th></tr><tr><td>Nói quá công dụng</td><td>“Trị dứt điểm mụn sau 3 ngày”</td><td>Nói cảm nhận cá nhân, đúng công bố</td></tr><tr><td>Giá sai</td><td>Giá nói khác giá giỏ hàng</td><td>Kiểm tra ngay trước khi đăng</td></tr><tr><td>Không chính chủ</td><td>Đăng lại video người khác</td><td>Tự quay, tự dựng</td></tr><tr><td>Hàng hạn chế</td><td>Thực phẩm chức năng nói như thuốc</td><td>Tránh với người mới</td></tr><tr><td>Dẫn ra ngoài</td><td>Để số điện thoại, Zalo, link sàn khác</td><td>Giao dịch trong TikTok Shop</td></tr><tr><td>Nhạy cảm</td><td>Hở hang, nguy hiểm, phản cảm</td><td>Lịch sự, an toàn</td></tr></table>'],
+['Trách nhiệm người giới thiệu','<p>Người làm affiliate chịu trách nhiệm về lời mình nói. Dùng thử thật, kiểm tra giấy tờ sản phẩm, không khẳng định điều không chứng minh được. Quy định về quảng cáo qua người có ảnh hưởng ngày càng chặt: cập nhật trước mỗi khóa.</p>'],
+['Thuế','<p>Thu nhập từ hoa hồng là thu nhập chịu thuế theo quy định hiện hành. Lưu sao kê hoa hồng hằng tháng và hỏi kế toán hoặc cơ quan thuế để kê khai đúng.</p>'],
+['Checklist trước khi đăng','<ul><li>Mọi công dụng nêu ra đều đúng và đã dùng thử</li><li>Giá, ưu đãi khớp giỏ hàng lúc đăng</li><li>Hình, âm thanh, nhạc là của mình hoặc được phép dùng</li><li>Không số điện thoại, link ngoài, từ ngữ cấm</li><li>Đã gắn đúng sản phẩm</li></ul>']],
+T:['Soát lại 10 video đã đăng bằng checklist','Sửa hoặc ẩn video có lỗi','Ghi lại lỗi gặp nhiều nhất'],
+Q:[['Câu nào là nói quá công dụng?',['“Trị dứt điểm mụn sau 3 ngày”','“Mình dùng 2 tuần thấy da bớt khô”','“Hãng công bố đây là kem dưỡng ẩm”'],0,'Cam kết chữa khỏi là khẳng định không chứng minh được.'],
+['Để số Zalo trong video thì:',['Vi phạm: dẫn người xem ra ngoài','Được nếu ghi nhỏ','Được khi livestream'],0,'Giao dịch phải diễn ra trong TikTok Shop.'],
+['Thu nhập từ hoa hồng affiliate:',['Là thu nhập chịu thuế, cần lưu sao kê và kê khai','Không phải nộp thuế','Do người mua nộp thuế'],0,'Hỏi kế toán hoặc cơ quan thuế để kê khai đúng.']]}
+];
+const W=[
+{t:'Tuần 1 · Nền móng',d:'Ngày 1–7 · Module 1–2',g:'Mốc: đủ điều kiện affiliate',k:['Đăng ký tài khoản, kiểm tra điều kiện affiliate','Chấm điểm ngách, viết câu định vị, tối ưu hồ sơ','Nuôi kênh mỗi ngày, đăng 7 video đúng ngách']},
+{t:'Tuần 2 · Sản phẩm',d:'Ngày 8–14 · Module 3–4',g:'Mốc: đơn hàng đầu tiên',k:['Lập danh sách 10 sản phẩm, gửi 3 yêu cầu mẫu','Đăng 7 video có gắn giỏ hàng','Rà mọi video bằng checklist Module 7']},
+{t:'Tuần 3 · Tăng tốc',d:'Ngày 15–21 · Module 5–6',g:'Mốc: biết sản phẩm thắng',k:['Chạy 1 buổi live thử 30 phút','Điền bảng theo dõi, tìm khâu yếu','Chạy 1 thử nghiệm A/B về hook']},
+{t:'Tuần 4 · Nhân bản',d:'Ngày 22–30',g:'Mốc: nộp báo cáo 30 ngày',k:['Làm 3–5 biến thể cho video ra đơn tốt nhất','Thay sản phẩm không ra đơn sau 5 video','Viết báo cáo 30 ngày']}];
+const EX=[['m4',0],['m6',0],['m1',1],['m7',1],['m3',0],['m5',2],['m2',1],['m6',2],['m1',0],['m7',0]].map(([m,i],n)=>({id:'x'+n,q:M.find(x=>x.id===m).Q[i]}));
+const KEY='aff-train-v1';
+const blank=()=>({lessons:{},tasks:{},ans:{},days:{},week:{},rows:[],xans:{},exam:null,start:today(),updated:0,ai:{},chat:[]});
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNo(s){const [y,m,d]=s.split('-').map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.floor((b-a)/864e5)+1}
+let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+let cur='m1',db=null,user=null,uid=null,timer=0,saving=false,again=false;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+function quizScore(st,m){let s=0,a=0;m.Q.forEach((q,i)=>{const v=st.ans?.[m.id+'q'+i];if(v!=null){a++;if(v===q[2])s++}});return{s,a}}
+function modProg(st,m){const tot=m.L.length+m.T.length+1;const {s,a}=quizScore(st,m);const done=m.L.filter((l,i)=>st.lessons?.[m.id+'l'+i]).length+m.T.filter((t,i)=>st.tasks?.[m.id+'t'+i]).length+(a===m.Q.length&&s>=2?1:0);return done/tot}
+function examScore(st){return st.exam}
+function total(st){return(M.reduce((a,m)=>a+modProg(st,m),0)+(st.exam!=null&&st.exam>=7?1:0))/(M.length+1)}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,800);renderBand()}
+async function push(){if(!db||!uid)return;if(saving){again=true;return}saving=true;try{await db.doc('progress/'+uid).set(JSON.parse(JSON.stringify(S)));status('Đã lưu tiến độ lên tài khoản của bạn.')}catch(e){status('Chưa lưu được lên máy chủ; tiến độ vẫn được giữ trên trình duyệt này.')}saving=false;if(again){again=false;push()}}
+function status(t){$('status').textContent=t}
+function renderBand(){
+  const p=Math.round(total(S)*100);$('pct').textContent=p+'%';
+  $('track').innerHTML=M.map((m,i)=>`<button class="seg" data-m="${m.id}" title="${esc(m.t)}"><i><u style="width:${Math.round(modProg(S,m)*100)}%"></u></i><small>M${i+1}</small></button>`).join('')+`<button class="seg exam" data-x="1" title="Thi cuối khóa"><i><u style="width:${S.exam!=null&&S.exam>=7?100:S.exam!=null?S.exam*10:0}%"></u></i><small>Thi</small></button>`;
+  const n=dayNo(S.start);let h='';for(let d=1;d<=30;d++)h+=`<i class="${S.days[d]?'on':''}${d===n?' today':''}" title="Ngày ${d}"></i>`;$('streak').innerHTML=h;
+  const c=Object.values(S.days).filter(Boolean).length;$('slab').textContent=n>30?`Đã qua 30 ngày · ${c}/30 ngày có thực hành`:n<1?'Lộ trình chưa bắt đầu':`Ngày ${n}/30 · ${c} ngày có thực hành`;
+}
+function renderMods(){$('mods').innerHTML=M.map((m,i)=>{const p=modProg(S,m);return`<button class="mod${m.id===cur?' on':''}${p>=1?' full':''}" data-m="${m.id}"><span class="n">${p>=1?'✓':i+1}</span><b>${esc(m.t)}</b><span class="bar"><u style="width:${Math.round(p*100)}%"></u></span></button>`}).join('')}
+function quizHTML(list,store){return list.map(({id,q})=>{const v=store[id];return`<div class="q"><p>${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt${v!=null&&j===q[2]?' right':''}${v===j&&j!==q[2]?' wrong':''}" data-q="${id}" data-a="${j}" ${v!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${v!=null?`<p class="why">${v===q[2]?'Đúng. ':'Chưa đúng. '}${esc(q[3])}</p>`:''}</div>`}).join('')}
+function renderModule(){
+  const i=M.findIndex(m=>m.id===cur),m=M[i];const {s,a}=quizScore(S,m);
+  $('mod').innerHTML=`<div class="head"><h2>Module ${i+1}: ${esc(m.t)}</h2><div class="meta"><span>Thời lượng <b>${m.d}</b></span><span>Đầu ra <b>${esc(m.out)}</b></span><span>Hoàn thành <b>${Math.round(modProg(S,m)*100)}%</b></span></div><p class="lead">${m.lead}</p><div class="acts"><button class="btn" data-askm="${i}">Hỏi trợ lý AI về module này</button></div>${(window.PLAN||{})[m.id]?`<details class="plan"><summary>Giáo án cho giảng viên</summary><div class="scroll">${window.PLAN[m.id]}</div></details>`:''}</div>`+
+  m.L.map((l,j)=>{const k=m.id+'l'+j,ok=S.lessons[k];return`<article class="lesson${ok?' ok':''}"><div class="lhead"><h3>Bài ${i+1}.${j+1} · ${l[0]}</h3><button class="btn${ok?' ok':''}" data-l="${k}">${ok?'✓ Đã học':'Đánh dấu đã học'}</button></div><div class="body"><div class="sum"><b>Tóm tắt</b>${l[1]}</div><figure class="fig"><a href="img/${k}.svg" target="_blank" rel="noopener" title="Mở hình cỡ lớn"><img src="img/${k}.svg" alt="Hình minh họa Bài ${i+1}.${j+1}: ${esc(l[0])}" loading="lazy"></a><figcaption>Hình ${i+1}.${j+1} · ${esc(l[0])}</figcaption></figure>${window.reelHTML?window.reelHTML(k):''}${(window.LESSON||{})[k]||''}</div></article>`}).join('')+
+  `<h4>Bài tập</h4><ul class="checks">${m.T.map((t,j)=>{const k=m.id+'t'+j;return`<li><label class="${S.tasks[k]?'dn':''}"><input type="checkbox" id="${k}" data-t="${k}" ${S.tasks[k]?'checked':''}><span>${esc(t)}</span></label></li>`}).join('')}</ul>`+
+  `<h4>Kiểm tra nhanh</h4>${quizHTML(m.Q.map((q,j)=>({id:m.id+'q'+j,q})),S.ans)}`+
+  (a===m.Q.length?`<div class="score"><b>${s}/${m.Q.length}</b><span>${s>=2?'Đạt. Module được tính hoàn thành phần kiểm tra.':'Chưa đạt (cần 2/3). Đọc lại bài và làm lại.'}</span><button class="btn" data-rq="${m.id}">Làm lại</button></div>`:'')+
+  `<div class="pager">${i>0?`<button class="btn" data-m="${M[i-1].id}">← Module ${i}</button>`:'<span></span>'}${i<M.length-1?`<button class="btn pri" data-m="${M[i+1].id}">Module ${i+2} →</button>`:`<a class="btn pri" href="#thi" style="text-decoration:none">Sang bài thi →</a>`}</div>`;
+  window.initReels&&initReels($('mod'));
+}
+function renderRoad(){
+  const n=dayNo(S.start),wk=n<1?-1:Math.min(3,Math.floor((n-1)/7));let d='';for(let k=1;k<=30;k++)d+=`<button class="day${S.days[k]?' on':''}${k===n?' today':''}" data-d="${k}" aria-pressed="${!!S.days[k]}">${k}</button>`;
+  $('v-lo-trinh').innerHTML=`<div class="head"><h2>Lộ trình 30 ngày</h2><p class="lead">Mỗi tuần có một mốc phải đạt trước khi sang tuần sau. Chưa đạt thì dành thêm 2–3 ngày cho tuần đó thay vì bỏ qua.</p><div class="meta"><label for="start">Ngày bắt đầu</label><input type="date" id="start" value="${S.start}" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink)"></div></div>
+  <div class="weeks">${W.map((w,i)=>`<div class="week${i===wk?' hot':''}"><h3>${w.t}</h3><div class="d">${w.d}</div><ul class="checks">${w.k.map((t,j)=>{const k='w'+i+'k'+j;return`<li><label class="${S.week[k]?'dn':''}"><input type="checkbox" id="${k}" data-w="${k}" ${S.week[k]?'checked':''}><span>${t}</span></label></li>`}).join('')}</ul><div class="gate">${w.g}</div></div>`).join('')}</div>
+  <h4>Nhật ký thực hành</h4><p class="note" style="margin-top:0">Bấm vào ngày bạn đã đăng video hoặc livestream. Ô viền hồng là hôm nay.</p><div class="days">${d}</div>`;
+}
+function renderTrack(){
+  const R=S.rows,sum=k=>R.reduce((a,r)=>a+(Number(r[k])||0),0);
+  $('v-theo-doi').innerHTML=`<div class="head"><h2>Bảng theo dõi video</h2><p class="lead">Ghi số liệu từng video để thấy khâu yếu: xem hết thấp thì sửa hook, CTR thấp thì sửa CTA, có bấm mà không mua thì xem lại sản phẩm.</p></div>
+  <form class="form" id="f"><label>Ngày<input type="date" id="fd" value="${today()}"></label><label>Video / sản phẩm<input id="fp" required placeholder="VD: Máy hút bụi mini"></label><label>Lượt xem<input id="fv" type="number" min="0" inputmode="numeric"></label><label>Xem hết (%)<input id="fw" type="number" min="0" max="100" step="0.1"></label><label>CTR (%)<input id="fc" type="number" min="0" max="100" step="0.1"></label><label>Số đơn<input id="fo" type="number" min="0"></label><label>Hoa hồng (đ)<input id="fm" type="number" min="0"></label><button class="btn pri" type="submit">Thêm dòng</button></form>
+  <div class="kpis"><div class="kpi"><small>Video đã ghi</small><b>${R.length}</b></div><div class="kpi"><small>Tổng lượt xem</small><b>${fmt(sum('v'))}</b></div><div class="kpi"><small>Tổng đơn</small><b>${fmt(sum('o'))}</b></div><div class="kpi"><small>Hoa hồng (đ)</small><b>${fmt(sum('m'))}</b></div></div>
+  ${R.length?`<div class="scroll"><table class="data"><thead><tr><th>Ngày</th><th>Video / sản phẩm</th><th class="r">Lượt xem</th><th class="r">Xem hết</th><th class="r">CTR</th><th class="r">Đơn</th><th class="r">Hoa hồng (đ)</th><th>Khâu cần sửa</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${esc(r.d)}</td><td>${esc(r.p)}</td><td class="r">${fmt(r.v)}</td><td class="r">${r.w!==''?esc(r.w)+'%':''}</td><td class="r">${r.c!==''?esc(r.c)+'%':''}</td><td class="r">${fmt(r.o)}</td><td class="r">${fmt(r.m)}</td><td>${diag(r)}</td><td><button class="x" data-del="${i}" aria-label="Xóa dòng">×</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">Chưa có video nào. Thêm video đầu tiên ở ô phía trên.</p>`}
+  <p class="note">“Khâu cần sửa” là gợi ý thô theo ngưỡng tham khảo (xem hết dưới 20%, CTR dưới 1%), không phải chuẩn của TikTok: so với video khác của chính kênh bạn.</p>`;
+}
+function diag(r){if(r.w!==''&&Number(r.w)<20)return'Hook';if(r.c!==''&&Number(r.c)<1)return'CTA';if(Number(r.v)>0&&r.c!==''&&!Number(r.o))return'Sản phẩm';if(Number(r.o)>0)return'Nhân bản';return'—'}
+function renderExam(){
+  const ans=Object.keys(S.xans).length,all=ans===EX.length,sc=EX.filter(x=>S.xans[x.id]===x.q[2]).length;
+  if(all&&S.exam!==sc){S.exam=sc;save()}
+  const g=[['Đã học hết bài của 7 module',M.every(m=>m.L.every((l,i)=>S.lessons[m.id+'l'+i]))],['Đạt kiểm tra nhanh cả 7 module',M.every(m=>{const q=quizScore(S,m);return q.a===m.Q.length&&q.s>=2})],['Đã ghi ít nhất 10 video vào bảng theo dõi',S.rows.length>=10],['Đã có ít nhất 1 đơn hàng',S.rows.some(r=>Number(r.o)>0)],['Thi cuối khóa đạt từ 7/10',S.exam!=null&&S.exam>=7]];
+  const okAll=g.every(x=>x[1]);
+  $('v-thi').innerHTML=`<div class="head"><h2>Thi cuối khóa</h2><p class="lead">10 câu trắc nghiệm, đạt từ 7/10. Bài thi lý thuyết chiếm 30 điểm; 70 điểm còn lại giảng viên chấm qua kênh, kết quả bán hàng và báo cáo 30 ngày.</p></div>
+  ${quizHTML(EX,S.xans)}
+  ${all?`<div class="score"><b>${sc}/10</b><span>${sc>=7?'Đạt bài thi lý thuyết.':'Chưa đạt. Ôn lại các module và thi lại.'}</span><button class="btn" data-rx="1">Thi lại</button></div>`:`<p class="note">Đã trả lời ${ans}/10 câu.</p>`}
+  <h4>Điều kiện tốt nghiệp</h4><ul class="checks">${g.map(x=>`<li><label class="${x[1]?'dn':''}"><input type="checkbox" disabled ${x[1]?'checked':''}><span>${x[0]}</span></label></li>`).join('')}</ul><p class="note">Các ô trên tự đánh dấu theo tiến độ của bạn.</p>
+  ${okAll?`<div class="cert"><h3>Bạn đã đủ điều kiện tốt nghiệp</h3><p style="margin:8px 0 0">Tiếp theo: tăng lên 2 video mỗi ngày, live 3 buổi mỗi tuần và xin hoa hồng mục tiêu từ nhà bán đã hợp tác.</p></div>`:''}`;
+}
+async function renderTeacher(){
+  const v=$('v-giang-vien');v.innerHTML=`<div class="head"><h2>Tiến độ học viên</h2><p class="lead">Chỉ bạn và người có quyền chỉnh sửa thấy trang này.</p></div><p class="empty" id="tl">Đang tải…</p>`;
+  let docs=[];const t=setTimeout(()=>{const e=$('tl');if(e)e.textContent='Tải quá lâu. Mở lại tab này để thử lại.'},10000);
+  try{const r=await db.collection('progress').get();const arr=Array.isArray(r)?r:(r?.docs||[]);docs=arr.map(d=>({id:d.id,v:typeof d.data==='function'?d.data():(d.data??d.value??{})}))}catch(e){clearTimeout(t);$('tl').textContent='Không tải được dữ liệu học viên.';return}
+  clearTimeout(t);
+  if(!docs.length){$('tl').textContent='Chưa có học viên nào lưu tiến độ. Chia sẻ trang này cho học viên để bắt đầu.';return}
+  let ps={};try{ps=await user.profiles(docs.map(d=>d.id))||{}}catch(e){}
+  docs.sort((a,b)=>total(b.v)-total(a.v));
+  v.querySelector('#tl').outerHTML=`<div class="scroll"><table class="data"><thead><tr><th>Học viên</th><th class="r">Hoàn thành</th>${M.map((m,i)=>`<th class="r">M${i+1}</th>`).join('')}<th class="r">Thi</th><th class="r">Video</th><th class="r">Đơn</th><th>Cập nhật</th></tr></thead><tbody>${docs.map(d=>{const s=Object.assign(blank(),d.v);return`<tr><td>${esc(ps[d.id]?.name||'Học viên')}</td><td class="r"><b>${Math.round(total(s)*100)}%</b></td>${M.map(m=>`<td class="r">${Math.round(modProg(s,m)*100)}</td>`).join('')}<td class="r">${s.exam!=null?s.exam+'/10':'—'}</td><td class="r">${(s.rows||[]).length}</td><td class="r">${fmt((s.rows||[]).reduce((a,r)=>a+(Number(r.o)||0),0))}</td><td>${s.updated?new Date(s.updated).toLocaleDateString('vi-VN'):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="note">Cột M1–M7 là % hoàn thành từng module.</p>`;
+}
+const SYS='Bạn là huấn luyện viên affiliate TikTok Shop của Học viện đào tạo Vũ Gia. Trả lời bằng tiếng Việt, cụ thể, dễ làm theo, dùng markdown đơn giản (## tiêu đề, gạch đầu dòng, bảng |). Không bịa số liệu thống kê, không hứa doanh thu. Mọi nội dung phải tuân thủ chính sách TikTok Shop: không nói quá công dụng, không khẳng định chữa bệnh, không tạo khan hiếm giả, không dẫn người mua ra ngoài sàn.\n\n';
+const CTX=M.map(m=>`# ${m.t}\n${m.lead}\n`+m.L.map((l,j)=>`## ${l[0]}\n`+(l[1]+' '+((window.LESSON||{})[m.id+'l'+j]||'')).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')).join('\n')).join('\n\n');
+const F=(id,label,type,ph,w)=>({id,label,type,ph,w});
+const TOOLS=[
+{id:'chat',n:'Trợ lý học tập',s:'Hỏi bất cứ điều gì về khóa học'},
+{id:'script',n:'Viết kịch bản video',s:'3 hook + kịch bản 30 giây',f:[F('p','Sản phẩm','text','VD: Máy hút bụi mini cầm tay'),F('g','Giá bán','text','VD: 189.000đ'),F('a','Khách hàng mục tiêu','text','VD: sinh viên ở trọ'),F('fm','Định dạng','select',['Review dùng thử','Trước / sau','Đập hộp','So sánh','Tình huống đời thường']),F('u','Điểm nổi bật (mỗi dòng một ý)','area','VD: Hút được tóc trên thảm\nSạc USB-C, dùng 25 phút',1)],
+ p:v=>`Viết kịch bản video TikTok bán hàng affiliate.\nSản phẩm: ${v.p}\nGiá: ${v.g}\nKhách hàng: ${v.a}\nĐịnh dạng: ${v.fm}\nĐiểm nổi bật:\n${v.u}\n\nTrả về đúng các mục:\n## 3 hook (0–3 giây)\n## Kịch bản 30 giây\nBảng: Thời gian | Hình ảnh | Lời thoại | Chữ trên màn hình, theo cấu trúc Hook – Vấn đề – Giải pháp + chứng minh – Kêu gọi bấm giỏ hàng.\n## Caption và 5 hashtag\n## 3 lưu ý khi quay`},
+{id:'grade',n:'Chấm điểm kịch bản',s:'Điểm từng phần và cách sửa',f:[F('t','Dán kịch bản hoặc lời thoại video','area','',1)],
+ p:v=>`Chấm kịch bản video bán hàng sau theo cấu trúc 4 phần của khóa học (Hook 0–3 giây, Vấn đề, Giải pháp + chứng minh, Kêu gọi hành động) và rủi ro chính sách.\nKịch bản:\n"""${v.t}"""\n\nTrả về:\n## Điểm tổng /10\n## Bảng chấm\nBảng: Phần | Điểm /10 | Nhận xét | Cách sửa\n## 3 hook viết lại tốt hơn\n## Rủi ro chính sách\n(nếu không có, ghi "Không thấy rủi ro rõ ràng")`},
+{id:'policy',n:'Kiểm tra vi phạm',s:'Soát câu nói quá, sai giá, dẫn ra ngoài',f:[F('t','Dán lời thoại, caption hoặc kịch bản live','area','',1)],
+ p:v=>`Soát nội dung sau theo chính sách nội dung TikTok Shop và nguyên tắc quảng cáo trung thực: nói quá công dụng, khẳng định chữa bệnh, so sánh chê sai, khan hiếm giả, giá hoặc ưu đãi không rõ, dẫn ra ngoài sàn (số điện thoại, Zalo, link), từ ngữ nhạy cảm.\nNội dung:\n"""${v.t}"""\n\nTrả về:\n## Kết luận\nMột trong: An toàn / Cần sửa / Rủi ro cao, kèm một câu lý do.\n## Các chỗ cần sửa\nBảng: Câu gốc | Vấn đề | Mức độ | Câu thay thế an toàn\n## Ghi chú\nNhắc ngắn rằng đây là soát sơ bộ, chính sách có thể thay đổi, nên đối chiếu quy định mới nhất.`},
+{id:'product',n:'Đánh giá sản phẩm',s:'Chấm theo 6 tiêu chí Module 3',f:[F('p','Sản phẩm','text','VD: Kem chống nắng nâng tông 50ml'),F('g','Giá bán','text','VD: 159.000đ'),F('c','Hoa hồng (%)','text','VD: 12%'),F('r','Đánh giá shop','text','VD: 4,8 sao, 3.000 lượt bán'),F('n','Ngách kênh của bạn','text','VD: chăm sóc da cho sinh viên'),F('x','Ghi chú thêm','area','VD: shop gửi mẫu miễn phí, có giấy công bố',1)],
+ p:v=>`Đánh giá sản phẩm affiliate theo 6 tiêu chí của khóa học: Giá bán, Hoa hồng, Đánh giá shop, Tính thể hiện bằng video, Xu hướng, Rủi ro chính sách.\nSản phẩm: ${v.p}\nGiá: ${v.g}\nHoa hồng: ${v.c}\nĐánh giá shop: ${v.r}\nNgách kênh: ${v.n}\nGhi chú: ${v.x}\n\nKhông đoán dữ liệu thị trường bạn không có; với Xu hướng, chỉ cách tự kiểm tra trên TikTok.\nTrả về:\n## Kết luận\nĐiểm tổng /30 và một trong: Nên thử / Cân nhắc / Bỏ qua.\n## Bảng chấm\nBảng: Tiêu chí | Điểm /5 | Lý do\n## 3 ý tưởng video đầu tiên\n## Câu hỏi nên hỏi nhà bán trước khi lấy mẫu`},
+{id:'live',n:'Kịch bản livestream',s:'Lịch chạy buổi live theo phút',f:[F('l','Sản phẩm (mỗi dòng: tên – giá – ưu đãi)','area','VD: Kẹp tóc càng cua – 29.000đ – mua 2 tặng 1',1),F('d','Thời lượng','select',['30 phút','45 phút','60 phút']),F('a','Khách hàng mục tiêu','text','VD: nữ văn phòng 22–30 tuổi')],
+ p:v=>`Lập kịch bản livestream bán hàng affiliate dài ${v.d} cho người mới, theo vòng live của khóa học (chào – giới thiệu – trả lời – chốt đơn – chuyển sản phẩm).\nSản phẩm:\n${v.l}\nKhách hàng: ${v.a}\nChỉ dùng ưu đãi đã cho, không tự thêm ưu đãi.\n\nTrả về:\n## Chuẩn bị\n## Lịch chạy\nBảng: Phút | Phần | Sản phẩm | Lời thoại mẫu\n## 5 câu hỏi tương tác\n## Trả lời 3 câu hỏi khó thường gặp`},
+{id:'caption',n:'Caption & hashtag',s:'5 caption kèm hashtag',f:[F('p','Nội dung video','area','VD: Review nồi chiên không dầu 5L, nấu cánh gà 15 phút',1),F('tone','Giọng điệu','select',['Gần gũi','Hài hước','Chuyên gia','Cảm xúc'])],
+ p:v=>`Viết 5 caption TikTok ngắn (dưới 150 ký tự) cho video: ${v.p}\nGiọng điệu: ${v.tone}. Mỗi caption kèm 4–6 hashtag liên quan, không dùng hashtag gây hiểu nhầm.\nTrả về danh sách đánh số, rồi ## Gợi ý chọn với một câu nên dùng caption nào khi nào.`},
+{id:'analyze',n:'Phân tích số liệu',s:'Đọc Bảng theo dõi, chỉ việc cần làm',f:[]}
+];
+let sample=null,ctrl=null,aiCur='chat';const vals={};
+function md(t){const L=esc(t).split('\n');let h='',list=null,tb=0;const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tb){h+='</table></div>';tb=0}};
+  for(const raw of L){const l=raw.trim();let m;
+    if(l.startsWith('|')){if(!tb){close();h+='<div class="scroll"><table>';tb=1}if(/^\|[\s:|-]+\|?$/.test(l))continue;const c=l.replace(/^\||\|$/g,'').split('|').map(x=>inl(x.trim())),g=tb===1?'th':'td';h+='<tr>'+c.map(x=>`<${g}>${x}</${g}>`).join('')+'</tr>';tb=2;continue}
+    if(tb){h+='</table></div>';tb=0}
+    if(m=l.match(/^#{1,4}\s+(.*)/)){close();h+=`<h5>${inl(m[1])}</h5>`;continue}
+    if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`;continue}
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`;continue}
+    if(!l){close();continue}
+    close();h+=`<p>${inl(l)}</p>`}
+  close();return h}
+function aiErr(e){if(e?.code==='not_granted')return'Bạn chưa cho phép trang dùng AI. Bấm chạy lại và chọn Cho phép.';if(e?.code==='rate_limited')return'AI đang quá tải. Đợi vài phút rồi thử lại.';if(e?.name==='AbortError')return'Đã dừng.';return'AI chưa trả lời được. Thử lại sau.'}
+function renderAI(){
+  $('tools').innerHTML=TOOLS.map(t=>`<button class="tool${t.id===aiCur?' on':''}" data-tool="${t.id}"><b>${t.n}</b><span>${t.s}</span></button>`).join('');
+  const t=TOOLS.find(x=>x.id===aiCur),box=$('tool');
+  const off=sample?'':`<p class="note">Ứng dụng AI chỉ chạy khi mở trang trên Claude và đã đăng nhập.</p>`;
+  if(t.id==='chat'){
+    box.innerHTML=`<div class="head"><h2>${t.n}</h2><p class="lead">Hỏi về bất kỳ bài nào trong khóa học. Trợ lý trả lời dựa trên giáo trình của Học viện đào tạo Vũ Gia.</p>${off}</div>
+    <div class="chat" id="chat">${S.chat.length?S.chat.map(m=>m.r==='u'?`<div class="msg me">${esc(m.t)}</div>`:`<div class="msg">${m.t?md(m.t):'<span class="think">Đang suy nghĩ…</span>'}</div>`).join(''):''}</div>
+    ${S.chat.length?'':`<div class="sugg">${['Hook là gì? Cho mình 3 ví dụ cho đồ gia dụng','Kênh mới 0 follower nên bắt đầu thế nào?','Video nhiều view mà không ra đơn thì sửa gì?','Livestream lần đầu cần chuẩn bị gì?'].map(q=>`<button class="btn" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
+    <form class="chatf" id="cf"><textarea id="cq" placeholder="Nhập câu hỏi…" rows="2">${esc(vals.cq||'')}</textarea><button class="btn pri" type="submit" ${sample?'':'disabled'}>Gửi</button></form>
+    <div class="acts">${ctrl?'<button class="btn" data-stop="1">Dừng</button>':''}${S.chat.length?'<button class="btn" data-clr="1">Cuộc trò chuyện mới</button>':''}</div>`;
+    const c=$('chat');c.scrollTop=c.scrollHeight;return}
+  const fields=t.f.map(f=>{const id='ai-'+t.id+'-'+f.id,v=vals[id]??'';return`<label class="${f.w?'w':''}">${f.label}${f.type==='area'?`<textarea id="${id}" placeholder="${esc(f.ph)}">${esc(v)}</textarea>`:f.type==='select'?`<select id="${id}">${f.ph.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`:`<input id="${id}" value="${esc(v)}" placeholder="${esc(f.ph)}">`}</label>`}).join('');
+  const extra=t.id==='analyze'?`<p class="lead">AI đọc ${S.rows.length} video trong Bảng theo dõi của bạn và chỉ ra việc cần làm tuần tới.</p>${S.rows.length?'':'<p class="note">Chưa có dữ liệu. Thêm video ở tab Bảng theo dõi trước.</p>'}`:'';
+  const res=S.ai[t.id];
+  box.innerHTML=`<div class="head"><h2>${t.n}</h2>${extra||`<p class="lead">${t.s}.</p>`}${off}</div>
+  <form id="af"><div class="fields">${fields}</div><div class="acts"><button class="btn pri" type="submit" ${sample&&!ctrl?'':'disabled'}>${ctrl?'Đang tạo…':res?'Tạo lại':'Tạo bằng AI'}</button>${ctrl?'<button class="btn" type="button" data-stop="1">Dừng</button>':''}${res&&!ctrl?'<button class="btn" type="button" data-copy="1">Sao chép kết quả</button>':''}<span class="note" id="cpm" style="margin:0"></span></div></form>
+  <div class="out ${res||ctrl?'':'hide'}" id="out">${res?md(res):'<span class="think">Đang suy nghĩ…</span>'}</div>`;
+}
+async function runTool(){
+  const t=TOOLS.find(x=>x.id===aiCur);const v={};
+  for(const f of t.f){const id='ai-'+t.id+'-'+f.id;v[f.id]=($(id)?.value||'').trim();vals[id]=v[f.id]}
+  if(t.f.length&&!v[t.f[0].id]){$(('ai-'+t.id+'-'+t.f[0].id)).focus();return}
+  let prompt;
+  if(t.id==='analyze'){if(!S.rows.length)return;prompt=`Phân tích số liệu video affiliate sau (CSV: ngày, video, lượt xem, xem hết %, CTR %, số đơn, hoa hồng đ):\n`+S.rows.map(r=>[r.d,r.p,r.v,r.w,r.c,r.o,r.m].map(x=>String(x??'').replace(/,/g,' ')).join(',')).join('\n')+`\n\nChỉ dựa trên dữ liệu này; nếu ít dữ liệu thì nói rõ mức tin cậy.\nTrả về:\n## Tóm tắt\n3 câu, có số cụ thể.\n## Video tốt nhất và vì sao\n## Chẩn đoán theo phễu\nBảng: Video | Khâu yếu | Việc cần làm\n## 5 việc ưu tiên tuần tới`}
+  else prompt=t.p(v);
+  ctrl=new AbortController();S.ai[t.id]='';renderAI();
+  try{const r=await sample(SYS+prompt,{signal:ctrl.signal,modelTier:'default',onText:({text})=>{S.ai[t.id]=text;const o=$('out');if(o&&aiCur===t.id)o.innerHTML=md(text)}});S.ai[t.id]=r.text+(r.truncated?'\n\n(Kết quả bị cắt bớt vì quá dài.)':'')}
+  catch(e){S.ai[t.id]=(e?.text?e.text+'\n\n':'')+aiErr(e)}
+  ctrl=null;save();if(location.hash==='#ai')renderAI();
+}
+async function ask(q){
+  q=q.trim();if(!q||ctrl||!sample)return;vals.cq='';S.chat.push({r:'u',t:q});S.chat.push({r:'a',t:''});S.chat=S.chat.slice(-30);renderAI();
+  const hist=S.chat.slice(0,-1).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t||'…'}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  hist[0]={role:'user',content:SYS+'Giáo trình khóa học:\n'+CTX+'\n\nTrả lời ngắn gọn (dưới 250 từ trừ khi được yêu cầu dài hơn), bám theo giáo trình khi có liên quan.\n\nCâu hỏi: '+hist[0].content};
+  const last=S.chat[S.chat.length-1];ctrl=new AbortController();
+  try{const r=await sample(hist,{signal:ctrl.signal,cache:false,modelTier:'default',onText:({text})=>{last.t=text;const b=document.querySelector('#chat .msg:last-child');if(b){b.innerHTML=md(text);const c=$('chat');c.scrollTop=c.scrollHeight}}});last.t=r.text}
+  catch(e){last.t=(e?.text?e.text+'\n\n':'')+aiErr(e)}
+  ctrl=null;save();if(location.hash==='#ai')renderAI();
+}
+let dl=null;
+const VS={url:null,name:'video',dur:0,w:0,h:0,segs:[],clips:[],busy:false,stop:false};
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const toSec=t=>{t=String(t).trim();if(!t)return NaN;const p=t.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,x)=>a*60+x,0)};
+const once=(el,ev)=>new Promise((res,rej)=>{const ok=()=>{el.removeEventListener('error',bad);res()},bad=()=>{el.removeEventListener(ev,ok);rej(new Error(ev))};el.addEventListener(ev,ok,{once:true});el.addEventListener('error',bad,{once:true})});
+function renderSegs(){
+  $('vsSegs').innerHTML=VS.segs.map((g,i)=>`<tr><td><input class="tm" id="sg-s-${i}" data-sg="s" data-i="${i}" value="${fmtT(g.s)}" inputmode="numeric"></td><td><input class="tm" id="sg-e-${i}" data-sg="e" data-i="${i}" value="${fmtT(g.e)}" inputmode="numeric"></td><td><input id="sg-t-${i}" data-sg="t" data-i="${i}" value="${esc(g.t)}"></td><td><button class="x" type="button" data-vsdel="${i}" aria-label="Xóa đoạn">×</button></td></tr>`).join('')||`<tr><td colspan="4" class="note">Chưa có đoạn nào. Bấm Chia, thêm đoạn từ vị trí đang xem, hoặc nhờ AI gợi ý.</td></tr>`;
+  const tot=VS.segs.reduce((a,g)=>a+(g.e-g.s),0);$('vsSegNote').textContent=VS.segs.length?`${VS.segs.length} đoạn · tổng ${fmtT(tot)} · tách mất khoảng ${fmtT(tot)}`:'';
+  $('vsGo').textContent=VS.segs.length?`Tách ${VS.segs.length} clip`:'Tách clip';
+}
+function renderClips(){
+  $('vsClips').innerHTML=VS.clips.map((c,i)=>`<div class="clip">${c.url?`<video src="${c.url}" controls playsinline preload="metadata"></video>`:`<div class="pbar"><u style="width:${Math.round((c.p||0)*100)}%"></u></div>`}<b>${esc(c.t||('Clip '+(i+1)))}</b><span class="note" style="margin:0">${fmtT(c.s)}–${fmtT(c.e)}${c.ext?' · '+c.ext.toUpperCase()+' · '+(c.size/1048576).toFixed(1)+' MB':c.err?'':' · đang chờ'}</span>${c.err?`<span class="note" style="color:var(--bad);margin:0">${esc(c.err)}</span>`:''}${c.hook?`<p class="cap"><b>Hook:</b> ${esc(c.hook)}</p>`:''}${c.cap?`<p class="cap">${esc(c.cap)}</p>`:''}<div class="acts" style="margin-top:0">${c.url?`<button class="btn pri" type="button" data-vsdl="${i}">Tải về</button>`:''}${c.cap?`<button class="btn" type="button" data-vscp="${i}">Chép caption</button>`:''}</div></div>`).join('')||'<p class="empty">Chưa có clip nào.</p>';
+}
+function loadVideo(f){if(!f||!f.type.startsWith('video/'))return;if(VS.url)URL.revokeObjectURL(VS.url);VS.clips.forEach(c=>c.url&&URL.revokeObjectURL(c.url));
+  VS.url=URL.createObjectURL(f);VS.name=f.name.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,60)||'video';VS.segs=[];VS.clips=[];
+  const v=$('vsVid');v.src=VS.url;$('vsMain').classList.remove('hide');$('vsDrop').querySelector('b').textContent='Đổi video khác';
+  v.onloadedmetadata=async()=>{v.onloadedmetadata=null;if(!isFinite(v.duration)){v.currentTime=1e7;await new Promise(r=>{const f=()=>{if(isFinite(v.duration)){v.removeEventListener('timeupdate',f);r()}};v.addEventListener('timeupdate',f);setTimeout(r,4000)});v.currentTime=0}
+    if(!isFinite(v.duration)){$('vsInfo').textContent='Không đọc được thời lượng video này. Hãy thử file MP4.';return}
+    VS.dur=v.duration;VS.w=v.videoWidth;VS.h=v.videoHeight;$('vsInfo').textContent=`${f.name} · ${fmtT(VS.dur)} · ${VS.w}×${VS.h} · ${(f.size/1048576).toFixed(1)} MB`;splitEven()};
+  renderSegs();renderClips()}
+function splitEven(){const L=Math.max(5,Number($('vsLen').value)||30);VS.segs=[];for(let s=0;s<VS.dur-1&&VS.segs.length<20;s+=L)VS.segs.push({s,e:Math.min(VS.dur,s+L),t:'Clip '+(VS.segs.length+1)});renderSegs()}
+function pickMime(){for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return''}
+let actx=null;
+async function cutClip(c){
+  const v=document.createElement('video');v.src=VS.url;v.playsInline=true;v.preload='auto';await once(v,'loadedmetadata');if(c.e>=VS.dur-0.05)c.e=VS.dur-0.05;
+  const W0=v.videoWidth,H0=v.videoHeight,r916=document.querySelector('input[name=vsRatio]:checked').value==='916';
+  let sx=0,sy=0,sw=W0,sh=H0;if(r916){if(W0/H0>9/16){sw=H0*9/16;sx=(W0-sw)/2}else{sh=W0*16/9;sy=(H0-sh)/2}}
+  const sc=Math.min(1,1920/Math.max(sw,sh)),cw=Math.round(sw*sc/2)*2,ch=Math.round(sh*sc/2)*2;
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const ctx=cv.getContext('2d');
+  const stream=cv.captureStream(30);
+  actx=actx||new AudioContext();await actx.resume();const src=actx.createMediaElementSource(v),dst=actx.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime=pickMime();const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{});const parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  v.currentTime=c.s;await once(v,'seeked');ctx.drawImage(v,sx,sy,sw,sh,0,0,cw,ch);
+  rec.start(500);await v.play();
+  await new Promise(done=>{let last=0;const tick=()=>{ctx.drawImage(v,sx,sy,sw,sh,0,0,cw,ch);c.p=(v.currentTime-c.s)/(c.e-c.s);const n=Date.now();if(n-last>400){last=n;renderClips()}
+    if(VS.stop||v.ended||v.currentTime>=c.e)done();else if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);else requestAnimationFrame(tick)};tick()});
+  v.pause();const stopped=new Promise(r=>rec.onstop=r);rec.stop();await stopped;src.disconnect();stream.getTracks().forEach(t=>t.stop());v.removeAttribute('src');v.load();
+  if(VS.stop){c.err='Đã dừng.';return}
+  const type=(rec.mimeType||mime||'video/webm').split(';')[0],blob=new Blob(parts,{type});c.ext=type.includes('mp4')?'mp4':'webm';c.blob=blob;c.size=blob.size;c.url=URL.createObjectURL(blob);c.p=1;
+}
+async function runSplit(){
+  if(VS.busy||!VS.segs.length)return;if(!pickMime()){$('vsMsg').textContent='Trình duyệt này không hỗ trợ ghi video. Hãy dùng Chrome hoặc Edge trên máy tính.';return}
+  VS.busy=true;VS.stop=false;VS.clips.forEach(c=>c.url&&URL.revokeObjectURL(c.url));
+  VS.clips=VS.segs.filter(g=>g.e>g.s).map(g=>({...g,p:0}));$('vsGo').disabled=true;$('vsStop').classList.remove('hide');renderClips();
+  for(let i=0;i<VS.clips.length&&!VS.stop;i++){$('vsMsg').textContent=`Đang tách clip ${i+1}/${VS.clips.length}…`;try{await cutClip(VS.clips[i])}catch(e){VS.clips[i].err='Không tách được đoạn này.'}renderClips()}
+  $('vsMsg').textContent=VS.stop?'Đã dừng.':`Xong ${VS.clips.filter(c=>c.url).length} clip. Bấm Tải về ở từng clip.`;VS.busy=false;$('vsGo').disabled=false;$('vsStop').classList.add('hide');renderClips();
+}
+async function aiSplit(){
+  if(!sample){$('vsAiNote').textContent='AI chỉ chạy khi mở trang trên Claude và đã đăng nhập.';return}
+  if(ctrl)return;const tx=$('vsTx').value.trim(),prod=$('vsProd').value.trim(),n=Math.min(10,Math.max(1,Number($('vsN').value)||4)),D=Math.floor(VS.dur);
+  if(!tx&&!VS.segs.length){$('vsTx').focus();return}
+  const fmtJ='Chỉ trả về một mảng JSON, không thêm chữ nào khác, dạng: [{"start":"0:05","end":"0:35","title":"tên ngắn","hook":"chữ trên màn hình 3 giây đầu","caption":"caption dưới 150 ký tự #tag1 #tag2"}]';
+  const p=tx?`Mình có video dài ${fmtT(D)} (${D} giây)${prod?' về sản phẩm: '+prod:''}. Diễn biến và lời thoại theo mốc thời gian:\n"""${tx}"""\n\nĐề xuất ${n} đoạn cắt làm clip TikTok 15–60 giây. Mỗi đoạn nên mở đầu bằng khoảnh khắc đủ hấp dẫn làm hook (kết quả, cảnh dùng thử, điểm bất ngờ). Mốc thời gian phải nằm trong 0:00 đến ${fmtT(D)} và dựa trên nội dung được cung cấp. Mỗi clip có hook và caption khác nhau, kèm 4–6 hashtag. ${fmtJ}`
+    :`Viết hook và caption khác nhau cho ${VS.segs.length} clip cắt từ cùng một video${prod?' về sản phẩm: '+prod:''}. Các đoạn: ${VS.segs.map(g=>fmtT(g.s)+'–'+fmtT(g.e)).join(', ')}. Giữ nguyên start và end. Caption dưới 150 ký tự, kèm 4–6 hashtag. ${fmtJ}`;
+  ctrl=new AbortController();$('vsAiNote').textContent='AI đang đọc nội dung…';
+  try{const r=await sample(SYS+p,{signal:ctrl.signal,modelTier:'default'});const m=r.text.match(/\[[\s\S]*\]/);const arr=JSON.parse(m?m[0]:r.text);
+    const segs=arr.map((x,i)=>{let s=toSec(x.start),e=toSec(x.end);if(isNaN(s)||isNaN(e))return null;s=Math.max(0,Math.min(s,VS.dur));e=Math.max(0,Math.min(e,VS.dur));return e-s>=3?{s,e,t:String(x.title||'Clip '+(i+1)).slice(0,80),hook:String(x.hook||'').slice(0,200),cap:String(x.caption||'').slice(0,400)}:null}).filter(Boolean).slice(0,20);
+    if(!segs.length)throw new Error('empty');VS.segs=segs;renderSegs();$('vsAiNote').textContent=`AI đề xuất ${segs.length} đoạn. Xem lại mốc thời gian trên video trước khi tách.`}
+  catch(e){$('vsAiNote').textContent=e?.code||e?.name==='AbortError'?aiErr(e):'AI trả về kết quả không đọc được. Bấm thử lại.'}
+  ctrl=null;
+}
+$('vsFile').addEventListener('change',e=>loadVideo(e.target.files[0]));
+const drop=$('vsDrop');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');loadVideo(e.dataTransfer.files[0])});
+$('v-tach-video').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.vs==='split')splitEven();
+  if(d.vs==='add'){const s=$('vsVid').currentTime||0;VS.segs.push({s,e:Math.min(VS.dur,s+30),t:'Clip '+(VS.segs.length+1)});renderSegs()}
+  if(d.vs==='clear'){VS.segs=[];renderSegs()}
+  if(d.vs==='go')runSplit();
+  if(d.vs==='stop'){VS.stop=true;ctrl?.abort()}
+  if(d.vs==='ai')aiSplit();
+  if(d.vsdel!=null){VS.segs.splice(Number(d.vsdel),1);renderSegs()}
+  if(d.vscp!=null){const c=VS.clips[d.vscp];navigator.clipboard.writeText((c.hook?c.hook+'\n':'')+c.cap).then(()=>{b.textContent='Đã chép'},()=>{b.textContent='Không chép được'})}
+  if(d.vsdl!=null){const c=VS.clips[d.vsdl];if(!dl){b.textContent='Chỉ tải được khi mở trên Claude';return}
+    try{await dl.save({filename:`${VS.name}-clip-${String(Number(d.vsdl)+1).padStart(2,'0')}.${c.ext}`,data:c.blob});b.textContent='Đã tải'}catch(err){if(err?.code!=='declined')b.textContent=err?.code==='rate_limited'?'Đợi chút rồi bấm lại':err?.code==='host_unavailable'?'Mở trên máy tính để tải':'Không tải được'}}
+});
+$('v-tach-video').addEventListener('change',e=>{const t=e.target;if(t.dataset.sg){const g=VS.segs[t.dataset.i];if(!g)return;if(t.dataset.sg==='t')g.t=t.value;else{const v=toSec(t.value);if(!isNaN(v))g[t.dataset.sg]=Math.max(0,Math.min(v,VS.dur||v));}renderSegs()}});
+const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','thi','giang-vien'];
+function view(){let h=location.hash.slice(1);if(!VIEWS.includes(h)||(h==='giang-vien'&&$('tabT').classList.contains('hide')))h='hoc';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==h));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
+  if(h==='hoc'){renderMods();renderModule()}if(h==='lo-trinh')renderRoad();if(h==='theo-doi')renderTrack();if(h==='ai')renderAI();if(h==='thi')renderExam();if(h==='giang-vien')renderTeacher();return h}
+function go(m){cur=m;if(location.hash!=='#hoc'&&location.hash!==''){location.hash='hoc'}else view();$('mod').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m){go(d.m);return}
+  if(d.tool){aiCur=d.tool;renderAI();return}
+  if(d.sq){ask(d.sq);return}
+  if(d.askm!=null){aiCur='chat';vals.cq=`Tóm tắt giúp mình những ý quan trọng nhất của Module ${Number(d.askm)+1}: ${M[d.askm].t}, và mình nên làm bài tập thế nào?`;location.hash='ai';return}
+  if(d.stop){ctrl?.abort();return}
+  if(d.clr){S.chat=[];save();renderAI();return}
+  if(d.copy){const t=S.ai[aiCur]||'';navigator.clipboard.writeText(t).then(()=>{$('cpm').textContent='Đã sao chép.'},()=>{$('cpm').textContent='Trình duyệt chặn sao chép; hãy bôi đen kết quả để sao chép.'});return}
+  if(d.x){location.hash='thi';return}
+  if(d.l){S.lessons[d.l]=!S.lessons[d.l];save();renderMods();renderModule();return}
+  if(d.q){const st=d.q.startsWith('x')?S.xans:S.ans;st[d.q]=Number(d.a);save();view();return}
+  if(d.rq){M.find(m=>m.id===d.rq).Q.forEach((q,i)=>delete S.ans[d.rq+'q'+i]);save();renderModule();renderMods();return}
+  if(d.rx){S.xans={};S.exam=null;save();renderExam();return}
+  if(d.d){S.days[d.d]=!S.days[d.d];save();renderRoad();return}
+  if(d.del!=null){S.rows.splice(Number(d.del),1);save();renderTrack();return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.t){S.tasks[t.dataset.t]=t.checked;save();renderMods();renderModule()}
+  if(t.dataset.w){S.week[t.dataset.w]=t.checked;save();renderRoad()}
+  if(t.id==='start'&&t.value){S.start=t.value;save();renderRoad()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='cq'||t.id.startsWith('ai-'))vals[t.id]=t.value});
+document.addEventListener('keydown',e=>{if(e.target.id==='cq'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(e.target.value)}});
+document.addEventListener('submit',e=>{if(e.target.id==='af'){e.preventDefault();if(!ctrl&&sample)runTool();return}if(e.target.id==='cf'){e.preventDefault();ask($('cq').value);return}if(e.target.id!=='f')return;e.preventDefault();const g=id=>$(id).value.trim();
+  S.rows.unshift({d:g('fd'),p:g('fp'),v:g('fv'),w:g('fw'),c:g('fc'),o:g('fo'),m:g('fm')});save();renderTrack();$('fp').focus()});
+addEventListener('hashchange',view);
+renderBand();view();
+(async()=>{try{if(!window.claude?.use)return;window.claude.use('sample').then(s=>{sample=s;if(location.hash==='#ai')renderAI()},()=>{});window.claude.use('downloads').then(x=>{dl=x},()=>{});user=await window.claude.use('user');db=await window.claude.use('db');
+  if(!db||!user){return}
+  uid=await user.id();if(!uid)return;
+  try{const me=await user.me();if(me?.name)$('who').textContent='Học viên: '+me.name}catch(e){}
+  try{const s=await db.doc('progress/'+uid).get();const v=s&&(typeof s.data==='function'?s.data():(s.data??s.value??null));
+    if(v&&typeof v==='object'&&(v.updated||0)>(S.updated||0)){S=Object.assign(blank(),v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+    else if(S.updated)push();
+  }catch(e){}
+  status('Tiến độ được lưu vào tài khoản của bạn; giảng viên phụ trách khóa học xem được tiến độ này.');
+  if(!$('who').textContent.startsWith('Học viên'))$('who').textContent='Tiến độ được lưu vào tài khoản của bạn.';
+  try{if(await user.canEdit())$('tabT').classList.remove('hide')}catch(e){}
+  renderBand();view();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>

@@ -43,7 +43,7 @@ input,select{font:inherit;font-size:16px}
 .streak i.on{background:#25f4ee}
 .streak i.today{outline:2px solid #ff3d68;outline-offset:1px}
 .slab{font-size:13px;color:#b8b8c6;margin-top:6px}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 4px;padding:0 max(4vw,16px)}
 nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
 nav.tabs a.on{color:var(--ink);border-color:var(--pink)}
 main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 64px}
@@ -210,6 +210,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.seg i u{transition:none}}
 </style>
 <link rel="stylesheet" href="extensions.css">
+<style>.guide-cta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:16px 0;padding:14px 16px;border-radius:12px;background:#fff0f3;border:1px solid #f5c2cd;color:var(--ink);text-decoration:none}.guide-cta span{margin-left:auto;font-weight:700;color:#ad1c30}.guide-cta:focus-visible{outline:2px solid #ad1c30;outline-offset:2px}</style>
 <style>
 .facebook-module{margin:12px 0;border:1px solid #dce1e8;border-radius:12px;background:#fff;overflow:hidden}
 .facebook-module summary{cursor:pointer;padding:14px 16px;font-weight:700;background:var(--soft)}
@@ -242,6 +243,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <nav class="tabs" id="tabs">
   <a href="#gioi-thieu" data-v="gioi-thieu">Giới thiệu</a>
   <a href="#hoc" data-v="hoc">Bài học</a>
+  <a href="#thao-tac" data-v="thao-tac">📲 Hướng dẫn đăng video &amp; gắn giỏ</a>
   <a href="#lo-trinh" data-v="lo-trinh">Lộ trình 30 ngày</a>
   <a href="#theo-doi" data-v="theo-doi">Bảng theo dõi</a>
   <a href="#ai" data-v="ai">Ứng dụng AI</a>
@@ -375,7 +377,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <a class="btn pri" href="#hoc">Bắt đầu Module 1 →</a>
     </div>
   </section>
-  <section id="v-hoc"><div class="learn"><div class="mods" id="mods"></div><div id="mod"></div></div></section>
+  <section id="v-hoc"><a class="guide-cta" href="#thao-tac"><b>📲 Hướng dẫn từng bước:</b> mở TikTok Studio ▸ tải video ▸ gắn giỏ hàng ▸ viết caption &amp; hashtag chuẩn SEO <span>Xem ngay →</span></a><div class="learn"><div class="mods" id="mods"></div><div id="mod"></div></div></section>
   <section id="v-lo-trinh" class="hide"></section>
   <section id="v-theo-doi" class="hide"></section>
   <section id="v-ai" class="hide"><div class="ai"><div class="tools" id="tools"></div><div id="tool"></div></div></section>
@@ -408,6 +410,88 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <div class="clips" id="vsClips"></div>
       <p class="note">Đăng mỗi clip với hook và caption riêng. Đăng cùng một video lên nhiều kênh dễ bị coi là nội dung trùng lặp (xem Module 7).</p>
     </div>
+  </section>
+  <section id="v-thao-tac" class="hide" aria-labelledby="thao-tac-heading">
+    <div class="head"><h2 id="thao-tac-heading">Cẩm nang thao tác: từ tải video lên đến gắn giỏ hàng</h2>
+      <p class="lead">Các bước bấm cụ thể để làm theo ngay trên điện thoại hoặc máy tính: mở TikTok Studio, thêm sản phẩm, đăng video, gắn giỏ hàng, viết caption và hashtag.</p>
+      <p class="note">Giao diện TikTok thay đổi theo phiên bản và theo tài khoản, nên tên nút có thể khác một chút. Không thấy nút nào thì tìm bằng ô tìm kiếm trong Cài đặt hoặc TikTok Studio. Quy ước: ▸ nghĩa là "bấm tiếp vào".</p>
+    </div>
+    <article class="lesson"><div class="lhead"><h3>1 · Mở TikTok Studio</h3></div><div class="body">
+      <p>Nơi quản lý video, xem số liệu và vào các công cụ kiếm tiền. Theo TikTok, công cụ này dành cho tài khoản từ 18 tuổi.</p>
+      <h5>Trên điện thoại</h5><ol><li>Mở TikTok, bấm <b>Hồ sơ</b> (góc dưới bên phải).</li><li>Bấm <b>☰</b> (góc trên bên phải).</li><li>Chọn <b>TikTok Studio</b>.</li></ol>
+      <h5>Trên máy tính</h5><ol><li>Vào <b>tiktok.com</b>, đăng nhập đúng tài khoản kênh.</li><li>Bấm ảnh đại diện ▸ <b>TikTok Studio</b> (hoặc gõ tiktok.com/tiktokstudio).</li><li>Cột trái có các mục chính: <b>Tải lên</b>, <b>Bài đăng</b>, <b>Phân tích</b>, <b>Bình luận</b>.</li></ol>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>2 · Đưa sản phẩm vào phòng trưng bày</h3></div><div class="body">
+      <p>Có sản phẩm trong phòng trưng bày thì lúc đăng mới chọn để gắn giỏ được. Tài khoản cần đủ điều kiện affiliate (Bài 1.2).</p>
+      <ol><li>Hồ sơ ▸ ☰ ▸ <b>TikTok Studio</b> ▸ <b>TikTok Shop dành cho nhà sáng tạo</b> (có nơi ghi "Trung tâm nhà sáng tạo" hoặc "Affiliate").</li>
+        <li>Vào <b>Chợ sản phẩm / Tìm sản phẩm</b>. Gõ từ khóa, lọc theo danh mục và mức hoa hồng.</li>
+        <li>Mở sản phẩm, kiểm tra <b>hoa hồng, giá, điểm đánh giá shop, lượt bán</b> (6 tiêu chí ở Bài 3.1).</li>
+        <li>Bấm <b>Thêm vào phòng trưng bày</b>. Nút <b>Yêu cầu mẫu</b> nằm cùng chỗ nếu shop cho xin mẫu.</li>
+        <li>Kiểm tra lại: Hồ sơ ▸ biểu tượng <b>túi mua sắm / Phòng trưng bày</b> phải thấy sản phẩm vừa thêm.</li></ol>
+      <div class="ex"><b>Mẹo:</b> thêm sẵn 5–10 sản phẩm theo danh sách thử nghiệm (Bài 3.2) để lúc đăng không phải đi tìm.</div>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>3 · Đăng video có gắn giỏ hàng trên điện thoại (khuyên dùng)</h3></div><div class="body">
+      <p>Cách chắc chắn nhất để gắn giỏ, vì nút gắn sản phẩm luôn có trên màn hình đăng của ứng dụng.</p>
+      <p><b>Chuẩn bị:</b> video đã dựng xong (dọc 9:16, có phụ đề, chữ hook 3 giây đầu); caption và hashtag viết sẵn trong ghi chú (mục 6 và 7).</p>
+      <ol><li>Màn hình chính, bấm nút <b>+</b> (giữa thanh dưới cùng).</li>
+        <li>Bấm <b>Tải lên</b> ▸ chọn video trong thư viện ▸ <b>Tiếp</b>.</li>
+        <li>Màn hình chỉnh sửa: thêm chữ, phụ đề tự động. Chèn nhạc thì chọn mục <b>âm thanh thương mại</b> (được phép dùng cho video bán hàng). Bấm <b>Tiếp</b>.</li>
+        <li>Màn hình đăng bài, làm lần lượt:<ul>
+          <li>Ô <b>mô tả</b>: dán caption và hashtag.</li>
+          <li><b>Chọn ảnh bìa</b>: khung hình rõ sản phẩm hoặc khung có chữ hook.</li>
+          <li><b>Thêm liên kết</b> ▸ <b>Sản phẩm</b> ▸ chọn sản phẩm trong phòng trưng bày ▸ <b>Thêm</b>.</li>
+          <li>Sửa <b>tên hiển thị của sản phẩm</b> ngắn và rõ, ví dụ "Bình giữ nhiệt 500ml" (dòng chữ người xem thấy trên giỏ; có giới hạn ký tự).</li>
+          <li><b>Ai có thể xem video này</b>: <b>Mọi người</b>. Bật cho phép bình luận.</li></ul></li>
+        <li>Bấm <b>Đăng</b>.</li></ol>
+      <h5>Kiểm tra sau khi đăng (5 phút sau)</h5>
+      <ul><li>Mở video trên kênh: phải thấy dòng giỏ hàng với tên sản phẩm phía trên phần mô tả.</li><li>Bấm thử vào giỏ: đúng sản phẩm, đúng phân loại.</li><li>Chưa thấy giỏ: video có thể đang được xét duyệt. Chờ rồi kiểm tra lại, không xóa đăng lại liên tục.</li></ul>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>4 · Đăng video từ máy tính bằng TikTok Studio</h3></div><div class="body">
+      <p>Hợp khi video dựng trên máy tính (CapCut máy tính, tab Tách video của phần mềm này).</p>
+      <ol><li>Vào <b>tiktok.com/tiktokstudio</b> ▸ <b>Tải lên</b> (cột trái).</li>
+        <li>Kéo thả file vào khung hoặc bấm <b>Chọn video</b>. Chờ tải lên đủ 100%.</li>
+        <li>Ô <b>Mô tả</b>: dán caption, gõ <b>#</b> để thêm hashtag, <b>@</b> để nhắc tài khoản khác.</li>
+        <li><b>Ảnh bìa</b>: <b>Chỉnh sửa ảnh bìa</b>, chọn khung hình, có thể thêm chữ.</li>
+        <li><b>Cài đặt</b>: Ai có thể xem = Mọi người; bật bình luận; mục tiết lộ nội dung thương mại bật khi video là hợp tác có trả phí với nhãn hàng (giảng viên kiểm tra quy định hiện hành).</li>
+        <li>Muốn đăng giờ khác: <b>Lên lịch</b>, đặt đúng giờ vàng của kênh. Không thì bấm <b>Đăng</b>.</li></ol>
+      <div class="ex"><b>Gắn giỏ khi đăng từ máy tính:</b> nếu màn hình tải lên của tài khoản bạn có mục <b>Thêm liên kết / Sản phẩm</b> thì làm như bước 4 ở mục 3. Không thấy mục này thì <b>đăng video bán hàng bằng điện thoại</b>. Một số tài khoản có công cụ gắn sản phẩm cho video đã đăng trong TikTok Shop dành cho nhà sáng tạo, thường chỉ cho video đăng gần đây và có điều kiện riêng. Đừng trông chờ vào cách này: <b>luôn gắn giỏ ngay lúc đăng</b>.</div>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>5 · Xem lại và sửa sau khi đăng</h3></div><div class="body">
+      <ul><li><b>Số liệu:</b> TikTok Studio ▸ <b>Phân tích</b> (hoặc mở video ▸ <b>…</b> ▸ <b>Phân tích</b>). Ghi lượt xem, tỷ lệ xem hết, lượt bấm sản phẩm, số đơn vào tab <a href="#theo-doi">Bảng theo dõi</a>.</li>
+        <li><b>Hoa hồng:</b> TikTok Shop dành cho nhà sáng tạo ▸ <b>Thu nhập / Đơn hàng</b>. Phân biệt hoa hồng "dự kiến" và "đã thanh toán" (Bài 1.1).</li>
+        <li><b>Sửa video đã đăng:</b> thường chỉ sửa được một phần (quyền riêng tư, bình luận). Mô tả, nội dung và sản phẩm đã gắn có thể không sửa được, nên <b>soát checklist trước khi bấm Đăng</b>.</li></ul>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>6 · Viết caption chuẩn tìm kiếm</h3></div><div class="body">
+      <p>Nhiều người gõ ô tìm kiếm TikTok để tìm sản phẩm. TikTok đọc <b>chữ trong caption, chữ trên màn hình và lời nói (qua phụ đề)</b> để hiểu video, nên từ khóa phải có mặt ở cả ba chỗ.</p>
+      <h5>Bước 1: Tìm từ khóa (5 phút)</h5>
+      <ol><li>Gõ tên sản phẩm vào ô tìm kiếm TikTok, <b>chưa bấm tìm</b>. Ghi lại các gợi ý tự động: đó là cụm người dùng hay gõ (vd "bình giữ nhiệt giữ đá lâu", "bình giữ nhiệt đi học").</li><li>Bấm tìm, xem các video đứng đầu dùng cụm từ gì.</li><li>Chọn <b>1 từ khóa chính</b> (tên sản phẩm + đặc điểm cần) và <b>1–2 từ khóa phụ</b> (đối tượng, tình huống dùng).</li></ol>
+      <h5>Bước 2: Viết theo công thức 4 dòng</h5>
+      <ol><li><b>Dòng 1:</b> từ khóa chính + lợi ích, từ khóa ở ngay đầu câu.</li><li><b>Dòng 2:</b> một trải nghiệm thật đã thử, chèn từ khóa phụ.</li><li><b>Dòng 3:</b> kêu gọi bấm giỏ hàng hoặc một câu hỏi để người xem bình luận.</li><li><b>Dòng 4:</b> 3–5 hashtag (mục 7).</li></ol>
+      <div class="ex"><b>Caption mẫu (bình giữ nhiệt):</b><br>Bình giữ nhiệt 500ml giữ đá cả ngày, mình để trong ô tô 8 tiếng vẫn còn đá 🧊<br>Nắp bật một tay, không rỉ nước, bỏ vừa túi xách đi học đi làm.<br>Bấm giỏ hàng xem 4 màu nha. Bạn thích màu nào?<br>#binhgiunhiet #binhgiunhiet500ml #dodungdihoc #giadungtienich</div>
+      <ul><li>Viết như nói chuyện, câu ngắn. Không nhồi một từ khóa lặp lại nhiều lần.</li><li><b>Nói đúng từ khóa chính trong 3 giây đầu</b> và để nó trong chữ trên màn hình.</li><li>Không ghi số điện thoại, Zalo, link sàn khác; không dùng từ nói quá ("tốt nhất", "trị dứt điểm", "100%").</li><li>Dùng công cụ <a href="#ai">Caption &amp; hashtag</a> trong tab Ứng dụng AI để có bản nháp, rồi sửa theo trải nghiệm thật.</li></ul>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>7 · Viết hashtag đúng cách</h3></div><div class="body">
+      <p>Ít mà trúng tốt hơn nhiều mà lan man. Các hướng dẫn gần đây khuyên <b>3–5 hashtag</b> mỗi bài, và có thông tin TikTok đã giới hạn số hashtag; giảng viên kiểm tra giới hạn hiện tại trong ứng dụng.</p>
+      <div class="scroll"><table><tr><th>Loại</th><th>Mục đích</th><th>Ví dụ</th></tr>
+        <tr><td>Sản phẩm chính</td><td>Đúng tên người ta tìm</td><td>#binhgiunhiet</td></tr>
+        <tr><td>Sản phẩm cụ thể</td><td>Đặc điểm, dung tích, công dụng</td><td>#binhgiunhiet500ml</td></tr>
+        <tr><td>Đối tượng / tình huống</td><td>Ai dùng, dùng khi nào</td><td>#dodungdihoc</td></tr>
+        <tr><td>Ngách của kênh</td><td>Gom video của kênh về một chủ đề</td><td>#giadungtienich</td></tr></table></div>
+      <ol><li>Trong ô mô tả, gõ <b>#</b> rồi gõ chữ: TikTok gợi ý hashtag có sẵn, thường kèm lượt xem. Chọn hashtag đúng nghĩa, lượt xem vừa phải, đang có video mới.</li><li>Người dùng Việt thường viết <b>không dấu, viết liền</b> (#binhgiunhiet). Gõ thử cả bản có dấu và không dấu, chọn bản có nhiều video liên quan hơn.</li><li>Giữ cố định 1–2 hashtag ngách cho mọi video, đổi 2–3 hashtag theo từng sản phẩm.</li></ol>
+      <p><b>Không nên:</b> hashtag chung chung (#xuhuong, #fyp, #viral) · hashtag đang hot nhưng không liên quan sản phẩm · hashtag thương hiệu khác khi không bán sản phẩm của họ.</p>
+    </div></article>
+    <article class="lesson"><div class="lhead"><h3>8 · Checklist 1 phút trước khi bấm Đăng</h3></div><div class="body">
+      <ul class="checks">
+        <li>Video dọc 9:16, có phụ đề, chữ hook 3 giây đầu chứa từ khóa chính</li>
+        <li>Caption: từ khóa ở dòng đầu, có kêu gọi, không SĐT/Zalo, không nói quá</li>
+        <li>3–5 hashtag đúng sản phẩm và ngách</li>
+        <li>Ảnh bìa rõ sản phẩm</li>
+        <li>Đã <b>Thêm liên kết ▸ Sản phẩm</b>: đúng sản phẩm, đúng phân loại, tên hiển thị ngắn gọn</li>
+        <li>Giá và mã giảm giá nói trong video khớp với giỏ hàng lúc đăng</li>
+        <li>Nhạc thuộc thư viện được phép dùng cho nội dung thương mại</li>
+        <li>Ai có thể xem: Mọi người · đăng đúng giờ vàng của kênh</li></ul>
+      <div class="ex"><b>Thực hành tại lớp (45 phút):</b> thêm 1 sản phẩm vào phòng trưng bày ▸ viết caption 4 dòng và 4 hashtag ▸ đăng video có gắn giỏ ▸ kiểm tra giỏ hiện đúng ▸ chụp màn hình gửi giảng viên.</div>
+    </div></article>
   </section>
   <section id="v-tai-khoan" class="hide">
     <div class="head"><h2>Kết nối tài khoản</h2><p class="lead">Xem hồ sơ TikTok và các Fanpage Facebook được cấp quyền.</p></div>
@@ -914,7 +998,7 @@ $('v-tach-video').addEventListener('click',async e=>{const b=e.target.closest('b
     try{await dl.save({filename:`${VS.name}-clip-${String(Number(d.vsdl)+1).padStart(2,'0')}.${c.ext}`,data:c.blob});b.textContent='Đã tải'}catch(err){if(err?.code!=='declined')b.textContent=err?.code==='rate_limited'?'Đợi chút rồi bấm lại':err?.code==='host_unavailable'?'Mở trên máy tính để tải':'Không tải được'}}
 });
 $('v-tach-video').addEventListener('change',e=>{const t=e.target;if(t.dataset.sg){const g=VS.segs[t.dataset.i];if(!g)return;if(t.dataset.sg==='t')g.t=t.value;else{const v=toSec(t.value);if(!isNaN(v))g[t.dataset.sg]=Math.max(0,Math.min(v,VS.dur||v));}renderSegs()}});
-const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','tai-khoan','landing','affiliate-facebook','facebook-ads','thi','giang-vien'];
+const VIEWS=['gioi-thieu','hoc','lo-trinh','theo-doi','ai','tach-video','thao-tac','tai-khoan','landing','affiliate-facebook','facebook-ads','thi','giang-vien'];
 function view(){let h=location.hash.slice(1);if(!VIEWS.includes(h)||(h==='giang-vien'&&$('tabT').classList.contains('hide')))h='hoc';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==h));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
   if(h==='hoc'){renderMods();renderModule()}if(h==='lo-trinh')renderRoad();if(h==='theo-doi')renderTrack();if(h==='ai')renderAI();if(h==='thi')renderExam();if(h==='giang-vien')renderTeacher();return h}
